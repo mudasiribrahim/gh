@@ -8,7 +8,7 @@
     <title>Mudasir Mohammed Ibrahim - Official Website</title>
     <!-- Meta Tags for Google -->
     <meta name="title" content="Mudasir Mohammed Ibrahim - Official Website">
-    <meta name="description" content="Official website of Mudasir Mohammed Ibrahim. Registered General Nurse (RGN) and health researcher with research interest in applied biostatistics, nursing education, chronic disease epidemiology, and public health.">
+    <meta name="description" content="Website of Mudasir Mohammed Ibrahim, Registered General Nurse (RGN) and health researcher. Research interests: applied biostatistics, nursing education, chronic disease epidemiology and public health.">
     <meta name="keywords" content="Mudasir Mohammed Ibrahim, Mudasir Ibrahim, Health Researcher, Registered General Nurse (RGN), Tamale Teaching Hospital">
     <meta name="author" content="Mudasir Mohammed Ibrahim">
     <meta name="robots" content="index, follow">
@@ -1664,7 +1664,16 @@
         .zoom-ctrl button:disabled { opacity: 0.35; cursor: default; }
         .zoom-ctrl button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
         .zoom-ctrl .zoom-pct { color: #fff; font: 600 12px/1 Arial, Helvetica, sans-serif; min-width: 44px; text-align: center; cursor: pointer; padding: 4px 0; border: none; background: none; width: auto; height: auto; border-radius: 6px; }
-    </style>
+    
+        /* ====== EXTERNAL TEXT LINKS: no underline on hover (same as "webpage" links) ====== */
+        a[href^="http"]:hover, a[href^="http"]:hover * { text-decoration: none !important; }
+        .bio-text a[href^="http"]:hover, .software-list a[href^="http"]:hover,
+        .ahs-wrap a[href^="http"]:not(.ahs-btn):hover, .publication-list a[href^="http"]:hover,
+        .publication-doi a[href^="http"]:hover, a[href*="doi.org"]:not(.ahs-btn):hover,
+        a[href*="doi/"]:not(.ahs-btn):hover, a[href^="http"][style*="border-bottom"]:hover {
+            border-bottom-color: transparent !important;
+        }
+</style>
 </head>
 <body>
     <div id="root"></div>
@@ -1800,14 +1809,14 @@
                 <div className="section ahs-wrap" ref={rootRef}>
                     <h1>AHSBQ-NS</h1>
                     <div className="position" style={{ marginBottom: '0.8rem' }}>Academic Help-Seeking Behavior Questionnaire for Nursing Students</div>
-                    <p>A psychometrically validated instrument assessing how nursing students seek academic support, across three distinct behavioral dimensions.</p>
+                    <p>A questionnaire on how nursing students seek academic support, covering three types of behavior.</p>
                     <p className="ahs-facts"><i className="fas fa-list-ol"></i> 19 items &nbsp;·&nbsp; <i className="fas fa-layer-group"></i> 3 subscales &nbsp;·&nbsp; <i className="fas fa-sliders-h"></i> 8-point Likert scale</p>
 
-                    <h2>Why Help-Seeking Behavior Matters</h2>
-                    <p>Academic help-seeking is a critical skill that directly influences learning outcomes, professional competence, and overall academic success in nursing education. It involves recognizing when support is needed, knowing where and how to obtain assistance, and using available resources effectively. For nursing students, who must balance theoretical learning with clinical practice, developing effective help-seeking behaviors is essential for mastering complex concepts and ensuring patient safety in practice.</p>
-                    <p>Despite its recognized importance, tools specifically designed to assess academic help-seeking behaviors in nursing education are scarce. Many existing measures were created for general education or other disciplines and may not fully capture the unique challenges nursing students face, such as time constraints, high-stakes clinical environments, and the need for professional skill development alongside academic knowledge.</p>
-                    <p>The <strong>Academic Help-Seeking Behavior Questionnaire for Nursing Students (AHSBQ-NS)</strong> was created to address this gap. This 19-item questionnaire provides a context-specific, psychometrically validated instrument to assess how nursing students seek academic support.</p>
-                    <p>The AHSBQ-NS was adapted from the <em>Computer Science Help-Seeking Scales (CSHS)</em> developed by <a href="https://doi.org/10.1177/0013164403258447" target="_blank" rel="noopener noreferrer">Pajares et al. (2004)</a> and refined for nursing education using structural equation modeling, ensuring reliability and validity in this specific context.</p>
+                    <h2>Background</h2>
+                    <p>Academic help-seeking means recognizing when support is needed and knowing where and how to get it. Nursing students need this skill in both classroom learning and clinical practice.</p>
+                    <p>Many existing measures were developed for general education or other disciplines and may not reflect the experience of nursing students.</p>
+                    <p>The <strong>Academic Help-Seeking Behavior Questionnaire for Nursing Students (AHSBQ-NS)</strong> was prepared for this purpose. It has 19 items.</p>
+                    <p>The AHSBQ-NS was adapted from the <em>Computer Science Help-Seeking Scales (CSHS)</em> developed by <a href="https://doi.org/10.1177/0013164403258447" target="_blank" rel="noopener noreferrer">Pajares et al. (2004)</a> and its validity and reliability for nursing students were examined using structural equation modeling.</p>
                     <p>This questionnaire is <strong>freely available for self-assessment</strong> and can be adapted for other educational or research contexts without needing permission from the authors, provided proper acknowledgment is given. Responses are confidential, and there are <strong>no right or wrong answers</strong>, encouraging honest self-reflection.</p>
                     <p>
                         <a className="ahs-btn" href="https://archive.org/download/ahsbq-ns-instrument/AHSBQ-NS%20instrument.zip" download><i className="fas fa-file-download"></i> Download the Questionnaire</a>
@@ -2196,7 +2205,7 @@
                                 </div>
                                 <div className="contact-cta" style={{ marginTop: '25px', marginBottom: '30px', padding: '15px 20px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', maxWidth: '400px', marginLeft: 'auto', marginRight: 'auto' }}>
                                     <p style={{ fontSize: '1rem', color: 'var(--text-color)', marginBottom: '15px', textAlign: 'center', lineHeight: '1.5' }}>
-                                        For any research collaboration, job opportunity, or just a friendly conversation:
+                                        For research collaboration, job opportunities or other enquiries:
                                     </p>
                                     <button onClick={() => {
                                         setShowContactForm(true);
@@ -2220,11 +2229,11 @@
                         </div>
                         <div className="bio-section">
                         <div className="bio-text">
-                        <p>Welcome. I am Mudasir Mohammed Ibrahim, a Registered General Nurse and health researcher whose scholarship lies at the intersection of applied biostatistics, chronic disease epidemiology, nursing education, and public health. My work applies rigorous quantitative methods to clinically and population-relevant questions, with the aim of improving health outcomes, strengthening health systems, and informing policy.</p>
-                        <p>I currently work at <a href="https://tth.gov.gh" target="_blank" rel="noopener noreferrer">Tamale Teaching Hospital (TTH)</a>, where clinical experience has shaped my research agenda around real-world challenges in healthcare delivery. I also serve as a peer reviewer for international journals.</p>
-                        <p>A central strand of my academic work concerns the development, adaptation, and psychometric validation of research instruments. I led the adaptation and validation of the <a href="https://www.researchgate.net/publication/399881302_Validity_and_Reliability_Study_of_a_Scale_to_Measure_Academic_Help-seeking_Behaviors_Among_Nursing_Students_in_Ghana?_tp=eyJjb250ZXh0Ijp7ImZpcnN0UGFnZSI6ImxvZ2luIiwic2Vjb25kUGFnZSI6InByb2ZpbGUifX0" target="_blank" rel="noopener noreferrer">Academic Help-Seeking Behavior Questionnaire for Nursing Students (AHSBQ-NS)</a>, derived from the <a href="https://psycnet.apa.org/doi/10.1177/0013164403258447" target="_blank" rel="noopener noreferrer">Computer Science Help-Seeking Scales developed by Pajares and colleagues (2004)</a>, in order to furnish a culturally and contextually appropriate measure of academic help-seeking among nursing students in Ghana. The instrument is available <a href="#" onClick={(e) => { e.preventDefault(); setActiveSection('ahsbq'); }}>here</a>.</p>
-                        <p>I also developed MedModr, an open-source, browser-based statistical tool for mediation, moderation, and conditional process analysis, published in <a href="https://doi.org/10.1016/j.softx.2026.102895" target="_blank" rel="noopener noreferrer">SoftwareX</a> (Elsevier). Requiring neither licence nor installation, it renders these advanced techniques tractable for researchers, particularly those in resource-constrained settings without recourse to advanced programming. The tool is freely accessible <a href="https://shinyhealthtools.github.io/medmodr/" target="_blank" rel="noopener noreferrer">online</a> and works on any device, including desktops, Android tablets, iPads, and mobile phones. Full guidance is provided in its <a href="https://shinyopensource.github.io/medmodr-documentation/" target="_blank" rel="noopener noreferrer">documentation</a>, where you can also read more about the tool or download it for offline use on any of these devices. Several additional tools I have built, which you may find useful, are available in the <a href="#" onClick={(e) => { e.preventDefault(); handleSectionChange('shiny'); }}>Software</a> section.</p>
-                        <p>My broader objective is to cultivate a research culture grounded in methodological rigour, open science, and accessible analytical tools. Through methodological innovation, collaboration, and interdisciplinary scholarship, I seek to bridge clinical knowledge and quantitative science so as to yield findings with meaningful implications for healthcare and society.</p>
+                        <p>I am Mudasir Mohammed Ibrahim, a Registered General Nurse and health researcher. My research interests are applied biostatistics, chronic disease epidemiology, nursing education and public health. I use quantitative methods to study clinical and population health questions.</p>
+                        <p>I currently work at <a href="https://tth.gov.gh" target="_blank" rel="noopener noreferrer">Tamale Teaching Hospital (TTH)</a>, and my clinical work informs the topics I study. I also review manuscripts for international journals.</p>
+                        <p>Part of my work involves adapting and validating research instruments. I led the adaptation and validation of the <a href="https://www.researchgate.net/publication/399881302_Validity_and_Reliability_Study_of_a_Scale_to_Measure_Academic_Help-seeking_Behaviors_Among_Nursing_Students_in_Ghana?_tp=eyJjb250ZXh0Ijp7ImZpcnN0UGFnZSI6ImxvZ2luIiwic2Vjb25kUGFnZSI6InByb2ZpbGUifX0" target="_blank" rel="noopener noreferrer">Academic Help-Seeking Behavior Questionnaire for Nursing Students (AHSBQ-NS)</a>, derived from the <a href="https://psycnet.apa.org/doi/10.1177/0013164403258447" target="_blank" rel="noopener noreferrer">Computer Science Help-Seeking Scales developed by Pajares and colleagues (2004)</a>. It measures academic help-seeking among nursing students in Ghana. The instrument is available <a href="#" onClick={(e) => { e.preventDefault(); setActiveSection('ahsbq'); }}>here</a>.</p>
+                        <p>I developed MedModr, an open-source, browser-based tool for mediation, moderation and conditional process analysis. It is described in <a href="https://doi.org/10.1016/j.softx.2026.102895" target="_blank" rel="noopener noreferrer">SoftwareX</a> (Elsevier). The tool needs no licence or installation and is available <a href="https://shinyhealthtools.github.io/medmodr/" target="_blank" rel="noopener noreferrer">online</a> for use on computers, tablets and mobile phones. The <a href="https://shinyopensource.github.io/medmodr-documentation/" target="_blank" rel="noopener noreferrer">documentation</a> explains how to use it and how to download it for offline use. Other tools I have built are listed in the <a href="#" onClick={(e) => { e.preventDefault(); handleSectionChange('shiny'); }}>Software</a> section.</p>
+                        <p>I welcome research collaboration.</p>
 </div>
                           <h2 className="section-title">Employment History</h2>
 <ul className="experience-list">
@@ -2236,7 +2245,7 @@
         </div>
         <div style={{ fontSize: '1rem', color: 'var(--text-color)', fontWeight: '400', marginBottom: '5px', lineHeight: '1.5' }}>Staff Nurse</div>
         <div className="item-period">2025 – Present</div>
-        <div className="item-description">Deliver evidence-based nursing care to patients presenting with acute and chronic medical conditions, with a focus on hepatology, nephrology, and oncology populations.</div>
+        <div className="item-description">Nursing care for patients with acute and chronic medical conditions, mainly in hepatology, nephrology and oncology.</div>
     </li>
     <li className="experience-item">
         <div style={{ fontSize: '1rem', fontWeight: '600', marginBottom: '5px' }}>
@@ -2246,7 +2255,7 @@
         </div>
         <div style={{ fontSize: '1rem', color: 'var(--text-color)', fontWeight: '400', marginBottom: '5px', lineHeight: '1.5' }}>Rotation Nurse</div>
         <div className="item-period">2021 – 2022</div>
-        <div className="item-description">Completed structured clinical rotations across medical-surgical, paediatric, oncology, public health, and emergency nursing units, developing a broad foundation in generalist nursing practice.</div>
+        <div className="item-description">Clinical rotations in medical-surgical, paediatric, oncology, public health and emergency nursing units.</div>
     </li>
 </ul>
 
@@ -2335,17 +2344,17 @@
     <div style={{ fontSize: '1rem', color: 'var(--text-color)', marginBottom: '10px' }}>Alhassan Issahaq [<a href="xxxxx" aria-label="View Alhassan Issahaq's profile" style={{ color: 'var(--nav-hover)', textDecoration: 'none' }}>webpage</a>]</div>
 </div>
 
-<h2 className="section-title">Awards and Recognition</h2>
+<h2 className="section-title">Peer Review</h2>
 <ul className="education-list">
     <li className="education-item">
-        <div className="item-title">Academic Reviewer Recognition</div>
+        <div className="item-title">Journal Reviewer</div>
         <div className="item-subtitle">
             <a href="https://1drv.ms/f/c/3ce355b70d76f4f7/Ejkh6TgFPhtNkgsfwRv6_OgBpu9S58AyaqHR_AMPJsR4Rg?e=jU8KMP" target="_self" style={{ color: 'var(--nav-hover)', textDecoration: 'none', fontWeight: '600', borderBottom: '1px solid transparent', transition: 'border-color 0.2s ease' }}
                 onMouseOver={(e) => e.target.style.borderBottomColor = 'var(--nav-hover)'}
                 onMouseOut={(e) => e.target.style.borderBottomColor = 'transparent'}>Multiple scientific journals (Springer Nature, Wiley, Elsevier, and SAGE)</a>
         </div>
         <div className="item-period">2025 – Present</div>
-        <div className="item-description">Recognised for sustained peer-review contributions to international scientific publications.</div>
+        <div className="item-description">Review of manuscripts submitted to international scientific journals.</div>
     </li>
 </ul>
 
@@ -2365,11 +2374,11 @@
     </li>
 </ul>
 
-<h2 className="section-title">Skills and Competencies</h2>
+<h2 className="section-title">Skills</h2>
 <div className="skills-section">
     <div className="skills-simple-box">
         <div className="skill-box">
-            <h3>Technical and Analytical Skills</h3>
+            <h3>Software for Analysis and Referencing</h3>
             <p style={{ color: 'var(--text-color)', lineHeight: '1.6', marginBottom: '15px', fontSize: '1rem' }}>SPSS Statistics, Stata, SPSS AMOS, SmartPLS, Jamovi, JASP, Minitab, R Programming, SAS JMP, ATLAS.ti, NVivo, QDA Miner, Zotero, Mendeley.</p>
         </div>
         <div className="skill-box">
@@ -2383,10 +2392,11 @@
     </div>
 </div>
 
-<h2 className="section-title">Hobbies and Personal Interests</h2>
+<h2 className="section-title">Hobbies</h2>
 <div className="bio-text">
-    <p>Conducting research, performing statistical analysis, developing statistical applications, academic and scientific writing, watching films and series, and listening to music of the 1980s and 1990s.</p>
+    <p>Research, statistical analysis, developing statistical applications, and academic and scientific writing.</p>
 </div>
+
 </div>
 </div>
                     {showContactForm && (
@@ -2651,11 +2661,11 @@ const publicationsByYear = {
                             <div style={{ position: 'absolute', top: '10px', right: '10px', fontSize: '2.5rem', color: 'var(--nav-hover)', opacity: 0.1 }}><i className="fas fa-blog"></i></div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '20px', marginBottom: '15px' }}>
                                 <div style={{ backgroundColor: 'var(--nav-bg)', color: 'var(--nav-text)', width: '50px', height: '50px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem' }}><i className="fas fa-pen-nib"></i></div>
-                                <h3 style={{ margin: 0, color: 'var(--header-color)', fontSize: '1.5rem' }}>Welcome to My Blog</h3>
+                                <h3 style={{ margin: 0, color: 'var(--header-color)', fontSize: '1.5rem' }}>About the Blog</h3>
                             </div>
                             <p style={{ fontSize: '1.1rem', lineHeight: '1.7', color: 'var(--text-color)', marginBottom: '15px', fontFamily: "Arial, Helvetica, sans-serif" }}>
                                 <i className="fas fa-quote-left" style={{ color: 'var(--nav-hover)', marginRight: '10px', opacity: 0.7 }}></i>
-                                I share insights and updates on healthcare research, my web statistical tools, and applied statistical methods.
+                                Posts on healthcare research, my web-based statistical tools and applied statistical methods.
                                 <i className="fas fa-quote-right" style={{ color: 'var(--nav-hover)', marginLeft: '10px', opacity: 0.7 }}></i>
                             </p>
                         </div>
@@ -2752,7 +2762,7 @@ const publicationsByYear = {
                             <div className="teaching-contact-info">
                                 <div className="contact-icon"><i className="fas fa-envelope-open-text"></i></div>
                                 <div className="contact-details">
-                                    <p className="contact-text">For lecturing opportunities in nursing, including <strong>research methodology or biostatistics</strong>, please contact me via the link below.</p>
+                                    <p className="contact-text">For lecturing opportunities in nursing, such as <strong>research methodology or biostatistics</strong>, please contact me via the link below.</p>
                                     <a href="#" onClick={(e) => { e.preventDefault(); setShowContactForm(true); setActiveSection('about'); setTimeout(() => { const formElement = document.getElementById('contact-form'); if (formElement) formElement.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100); }} className="contact-link"><i className="fas fa-external-link-alt"></i> Open Contact Form</a>
                                 </div>
                             </div>
@@ -2766,7 +2776,7 @@ const publicationsByYear = {
                 <div className="section connect-section" id="connect-page">
                     <div className="connect-intro">
                         <h2>Connect With Me</h2>
-                        <p>I'm always open to research collaborations, speaking engagements, mentoring opportunities, or just a friendly conversation. Choose a way to get in touch below.</p>
+                        <p>You can contact me about research collaboration, speaking, mentoring or other enquiries.</p>
                     </div>
 
                     {/* Contact & Quick Links Cards */}
@@ -2866,105 +2876,105 @@ const publicationsByYear = {
                 const softwareCategories = [
                     { title: "Sample Size Calculation, Power Analysis, & Statistical Analysis", apps: [
                         { name: "CalcuStats",
-                          desc: "Performs sample size calculations for known and unknown populations. Adjusts for non-response rate. Generates a publication-ready participant flowchart with one click. Also includes descriptive and inferential statistics. Suitable for cross-sectional and other research studies.",
+                          desc: "Sample size calculation for known and unknown populations, with adjustment for non-response and a participant flowchart. Also includes descriptive and inferential statistics.",
                           use: [["Shiny", "https://mudassiribrahim2025.shinyapps.io/CalcuStats/"], ["HTML", "https://shinyhealthtools.github.io/calcustats/"]],
                           src: [["Shiny", GH + "CalcuStats.R"], ["HTML", "https://github.com/shinyhealthtools/calcustats"]] }
                     ]},
                     { title: "Survival Analysis", apps: [
                         { name: "KMPlot Genie",
-                          desc: "Creates Kaplan-Meier survival curves with log-rank test p-values. Handles right-censored time-to-event data. Produces publication-ready plots for clinical and epidemiological manuscripts.",
+                          desc: "Kaplan-Meier survival curves and log-rank tests for right-censored time-to-event data.",
                           use: [["Shiny", "https://mudassiribrahim30.shinyapps.io/KMPlotGenie/"], ["HTML", "https://shinyhealthtools.github.io/kmplotgenie/"]],
                           src: [["Shiny", GH + "KMPlotGenie.R"], ["HTML", "https://github.com/shinyhealthtools/kmplotgenie"]] }
                     ]},
                     { title: "Mediation, Moderation & Conditional Process Analysis", apps: [
                         { name: "MedModr",
-                          desc: "Tool for simple mediation, parallel mediation, serial mediation, simple moderation, and conditional process/moderated mediation analysis.",
+                          desc: "Simple, parallel and serial mediation, simple moderation, and conditional process (moderated mediation) analysis.",
                           use: [["HTML", "https://shinyhealthtools.github.io/medmodr/"]],
                           src: [["HTML", "https://github.com/shinyhealthtools/medmodr"]] }
                     ]},
                     { title: "Regression & Statistical Modeling", apps: [
                         { name: "Robust Regressor",
-                          desc: "Tool for robust regression via the robustbase R package. Outlier-resistant parameter estimation with full model diagnostics. Useful when standard OLS is compromised by influential observations.",
+                          desc: "Robust regression using the robustbase R package, with model diagnostics. For data with outliers or influential observations.",
                           use: [["Shiny", "https://mudassiribrahim2025.shinyapps.io/Robustregression/"]],
                           src: [["Shiny", GH + "Robust%20%20Regressor.R"]] },
                         { name: "CMH Analyzer",
-                          desc: "Tool for Cochran-Mantel-Haenszel test for stratified 2×2 tables. Controls for confounding in categorical outcomes.",
+                          desc: "Cochran-Mantel-Haenszel test for stratified 2×2 tables.",
                           use: [["Shiny", "https://newappstesting.shinyapps.io/CMHAnalyzer/"]],
                           src: [["Shiny", GH + "CMHAnalyzer.R"]] },
                         { name: "CATrend Analyzer",
-                          desc: "Tool for Cochran-Armitage Trend test (CATT) for ordinal categorical data with interactive chart outputs.",
+                          desc: "Cochran-Armitage trend test for ordinal categorical data, with charts.",
                           use: [["Shiny", "https://newappstesting.shinyapps.io/CATrendAnalyzer/"], ["HTML", "https://shinyhealthtools.github.io/catrendanalyzer/"]],
                           src: [["Shiny", GH + "CATrendAnalyzer.R"], ["HTML", "https://github.com/shinyhealthtools/catrendanalyzer"]] }
                     ]},
                     { title: "Factor Analysis & Psychometrics", apps: [
                         { name: "FactorGuard",
-                          desc: "Tool for parallel analysis with scree plot visualization. Determines the correct number of factors to retain in EFA. More statistically rigorous than the eigenvalue-greater-than-one rule, preventing over-extraction.",
+                          desc: "Parallel analysis with a scree plot, to help decide how many factors to retain in exploratory factor analysis.",
                           use: [["Shiny", "https://mudassiribrahim2026.shinyapps.io/FactorGuard/"]],
                           src: [["Shiny", GH + "FactorGuard.R"]] },
                         { name: "FAnalyzr",
-                          desc: "Full exploratory and confirmatory factor analysis (EFA and CFA) tool. Supports dimensionality reduction for scale development and validation research. Includes factor loading tables and path diagrams.",
+                          desc: "Exploratory and confirmatory factor analysis, with factor loading tables and path diagrams.",
                           use: [["Shiny", "https://mudassiribrahim30.shinyapps.io/fanalyzr/"]],
                           src: [["Shiny", GH + "FAnalyzr.R"]] }
                     ]},
                     { title: "Visualization & Diagnostic Tools", apps: [
                         { name: "ROC Curve Builder",
-                          desc: "Generates ROC curves for evaluating binary diagnostic tests. Reports AUC, 95% confidence intervals, sensitivity, specificity, and other metrics.",
+                          desc: "ROC curves for binary diagnostic tests, with AUC, 95% confidence intervals, sensitivity, specificity and related measures.",
                           use: [["Shiny", "https://mudassiribrahim30.shinyapps.io/ROC_CURVE/"], ["HTML", "https://shinyhealthtools.github.io/roccurvebuilder/"]],
                           src: [["Shiny", GH + "ROC%20Curve%20Builder.R"], ["HTML", "https://github.com/mudassiribrahim12/ROCCurve-Builder"]] },
                         { name: "ggPubPlot",
-                          desc: "Tool for creating publication-ready plots using ggplot2. Supports box plots, bar charts, violin plots, and scatter plots with journal-compliant formatting and high-resolution export.",
+                          desc: "Box plots, bar charts, violin plots and scatter plots using ggplot2, with high-resolution export.",
                           use: [["Shiny", "https://mudassiribrahim2025.shinyapps.io/ggPubPlot/"]],
                           src: [["Shiny", GH + "ggPubPlot.R"]] },
                         { name: "RegEffect Xplorer",
-                          desc: "Visual exploration of regression model effects and variable relationships.",
+                          desc: "Plots of regression model effects and relationships between variables.",
                           use: [["Shiny", "https://mudassiribrahim2025b.shinyapps.io/RegEffectXplorer/"]],
                           src: [["Shiny", GH + "RegEffectXplorer.R"]] }
                     ]},
                     { title: "Epidemiology & Public Health", apps: [
                         { name: "EpiDem Suite",
-                          desc: "A comprehensive suite of epidemiological statistics covering relative risk, odds ratios, incidence rates, attributable risk, and other common public health measures. Designed for routine use in health research settings.",
+                          desc: "Epidemiological measures including relative risk, odds ratios, incidence rates and attributable risk.",
                           use: [["Shiny", "https://mudassiribrahim2025.shinyapps.io/EpiDemSuite/"]],
                           src: [["Shiny", GH + "EpiDem%20Suite.R"]] },
                         { name: "PharmaCalc Pro",
-                          desc: "Pharmaceutical calculations including dosage, formulation, and pharmacokinetic computations for clinical researchers and healthcare professionals.",
+                          desc: "Dosage, formulation and pharmacokinetic calculations.",
                           use: [["Shiny", "https://mudassiribrahim2025b.shinyapps.io/PharmaCalcPro/"]],
                           src: [["Shiny", GH + "PharmaCalcPro.R"]] }
                     ]},
                     { title: "Data Preparation, Conversion & Sampling", apps: [
                         { name: "Data2SPSS",
-                          desc: "Converts files from R (.RData), Stata (.dta), SAS (.sas7bdat), Excel (.xlsx), and CSV formats into SPSS-compatible .sav files, preserving variable and value labels. Also converts SPSS .sav back to other formats.",
+                          desc: "Converts R, Stata, SAS, Excel and CSV files to SPSS (.sav) format, keeping variable and value labels. Also converts .sav files to other formats.",
                           use: [["Shiny", "https://newappstesting.shinyapps.io/Data2SPSS/"]],
                           src: [["Shiny", GH + "Data2SPSS"]] },
                         { name: "Data TransformR",
-                          desc: "Variable recoding, log transformation, standardisation, and preprocessing before model fitting. Preview transformed distributions before export.",
+                          desc: "Variable recoding, log transformation and standardisation, with a preview before export.",
                           use: [["Shiny", "https://mudassiribrahim2025b.shinyapps.io/DataTransformR/"]],
                           src: [["Shiny", GH + "DataTransformR.R"]] },
                         { name: "CleanMyData",
-                          desc: "Data quality screening: identifies missing values, detects outliers using IQR and z-score methods, flags inconsistencies, and provides visual summaries of data problems before analysis.",
+                          desc: "Checks data for missing values, outliers (IQR and z-score methods) and inconsistencies, with visual summaries.",
                           use: [["Shiny", "https://mudassiribrahim2025b.shinyapps.io/CleanMyData/"]],
                           src: [["Shiny", GH + "CleanMyData.R"]] },
                         { name: "QuickStatsGen",
-                          desc: "Simulates synthetic research datasets for teaching, protocol development, and pilot testing of analysis pipelines. Control over variable types, distributions, means, SD, and correlations.",
+                          desc: "Generates synthetic datasets for teaching, protocol development and pilot testing, with control over variable types, distributions, means, standard deviations and correlations.",
                           use: [["Shiny", "https://mudassiribrahim2025.shinyapps.io/QuickStatsGen/"]],
                           src: [["Shiny", GH + "QuickStatsGen.R"]] },
                         { name: "SysSampler",
-                          desc: "Computes the systematic sampling interval (K) and generates a random starting point for structured survey sampling frameworks. Produces the full list of selected participant numbers for field use.",
+                          desc: "Calculates the systematic sampling interval (K), picks a random starting point and lists the selected participant numbers.",
                           use: [["Shiny", "https://mudassiribrahim2025b.shinyapps.io/SysSampler/"], ["HTML", "https://shinyhealthtools.github.io/systematicsampling/"]],
                           src: [["Shiny", GH + "SysSampler"], ["HTML", "https://github.com/shinyhealthtools/systematicsampling"]] },
                         { name: "TagSelect",
-                          desc: "Participant randomisation and selection tool for research studies and clinical trials with traceable, auditable selection records.",
+                          desc: "Random selection and randomisation of participants, with a record of selections.",
                           use: [["Shiny", "https://mudassiribrahim30.shinyapps.io/Tagselect/"], ["HTML", "https://shinyhealthtools.github.io/tagselect/"]],
                           src: [["Shiny", GH + "TagSelect.R"], ["HTML", "https://github.com/shinyhealthtools/tagselect"]] },
                         { name: "APA Table Generator",
-                          desc: "Produces APA 7th-edition formatted tables from pasted or uploaded data, ready to copy directly into a manuscript with no reformatting required.",
+                          desc: "Creates APA 7th edition tables from pasted or uploaded data.",
                           use: [["Shiny", "https://newappstesting.shinyapps.io/APATableGenerator/"]],
                           src: [["Shiny", GH + "APA%20Table%20Generator%20Pro.R"]] },
                         { name: "Transpose Table",
-                          desc: "Converts cross-tabulated (contingency table) summary data back into individual-level column-format observations for import into statistical softwares such as SPSS, R, or Excel. Ideal for re-analysing published grouped data.",
+                          desc: "Converts contingency table summaries into individual-level data for use in SPSS, R or Excel.",
                           use: [["HTML", "https://shinyhealthtools.github.io/transposetable/"]],
                           src: [["HTML", "https://github.com/shinyhealthtools/transposetable"]] },
                         { name: "R DataLab",
-                          desc: "An interactive analysis workspace combining data exploration, visualisation, and modelling in a single interface.",
+                          desc: "Data exploration, visualisation and modelling in one interface.",
                           use: [["Shiny", "https://newappstesting.shinyapps.io/RDataLab/"]],
                           src: [["Shiny", GH + "RDataLab.R"]] }
                     ]}
@@ -3200,7 +3210,7 @@ const publicationsByYear = {
                 return (
                     <div className="section">
                         <h2>Gallery</h2>
-                        <p className="profile-intro" style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto 30px' }}>Browse my gallery. Use the category filters below to view specific types of images.</p>
+                        <p className="profile-intro" style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto 30px' }}>Photos from academic, clinical, team and conference activities. Use the filters to view each category.</p>
                         <div className="gallery-controls" style={{ justifyContent: 'center', padding: '15px 20px' }}>
                             <div className="gallery-filters">
                                 {categories.map(category => (
