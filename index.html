@@ -1245,10 +1245,13 @@
             color: var(--text-color);
             font-size: 0.85rem;
             line-height: 1;
-            display: inline-flex;
+            display: none;
             align-items: center;
             text-decoration: none;
             transition: color 0.2s ease;
+        }
+        body.dark-mode .bottom-footer-github {
+            display: inline-flex;
         }
         .bottom-footer-github:hover {
             color: var(--nav-hover);
@@ -3468,9 +3471,11 @@ const publicationsByYear = {
                                     <button className="bottom-footer-btn" onClick={delayedScrollToTop}>
                                         <i className="fas fa-arrow-up"></i> Back to Top
                                     </button>
-                                    <a className="bottom-footer-github" href="https://github.com/mudasiribrahim/gh" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                                        <i className="fab fa-github"></i>
-                                    </a>
+                                    {activeSection === 'connect' && (
+                                        <a className="bottom-footer-github" href="https://github.com/mudasiribrahim/gh" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                                            <i className="fab fa-github"></i>
+                                        </a>
+                                    )}
                                 </div>
                             </div>
                         </footer>
