@@ -1727,7 +1727,7 @@ body{font-weight:400}
 .featured b{display:flex;align-items:center;justify-content:center;aspect-ratio:2/1;margin-bottom:10px;background:#1f5582;color:#fff;font-size:1.15rem;text-align:center;padding:8px}
 .featured a:nth-child(2) b{background:#7a2e3a}.featured a:nth-child(3) b{background:#2f5d50}
 .featured a:hover{text-decoration:underline}
-@media(max-width:760px){.content-wrapper,.featured{grid-template-columns:minmax(0,1fr)}.content-wrapper{gap:24px}.page-card .top-tabs-wrap{position:static}.page-card .top-tabs{justify-content:flex-start}.page-card .content-container{padding:28px 18px}}
+@media(max-width:760px){.content-wrapper,.featured{grid-template-columns:minmax(0,1fr)}.content-wrapper{gap:24px}.page-card .top-tabs-wrap{position:relative}.page-card .top-tabs{justify-content:flex-start}.page-card .content-container{padding:28px 18px}}
 
 body:not(.dark-mode){--text-color:#000;--header-color:#000;--position-color:#000;--accent:#0b3d66}
 body:not(.dark-mode) .content-container :is(p,li,em,strong,small,h1,h2,h3,h4,.position,.bio-text,.contact-item span){color:#000!important}
@@ -1762,6 +1762,19 @@ body.dark-mode .content-container .profile-image-container{border-color:#444!imp
 
 .page-card .content-container :is(.bio-section p,.bio-section li,p,li){text-align:justify!important;hyphens:auto;-webkit-hyphens:auto}
 .page-card .content-container .profile-section p{text-align:center!important;hyphens:manual;-webkit-hyphens:manual}
+
+.tab-loader{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:#2b8be6;box-shadow:0 0 8px rgba(43,139,230,.6);transform-origin:left;pointer-events:none;animation:tab-line 1.3s linear forwards}
+.content-container{transition:opacity .25s ease}
+.content-container.tab-loading{opacity:0;transition:none}
+@keyframes tab-line{0%{transform:scaleX(0);animation-timing-function:cubic-bezier(.7,0,.85,.55)}100%{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.tab-loader{animation:none;display:none}.content-container.tab-loading{opacity:1}}
+
+body .page-card a:not(.ahs-btn),body .page-card a:not(.ahs-btn):visited,body .page-card a:not(.ahs-btn) i,body .page-card .content-container a:not(.ahs-btn) span{color:#3498db!important}
+
+body .page-card .content-container ul.publication-list li a[href],body .page-card .content-container ul.publication-list li a[href]:visited{color:#3498db!important;border-color:#3498db!important}
+
+body .page-card .content-container a.profile-social-icon,body .page-card .content-container a.profile-social-icon:visited,body .page-card .content-container a.profile-social-icon i{color:#0b3d66!important}
+body.dark-mode .page-card .content-container a.profile-social-icon,body.dark-mode .page-card .content-container a.profile-social-icon i{color:#8cc4ee!important}
 </style>
 </head>
 <body>
@@ -2095,6 +2108,22 @@ body.dark-mode .content-container .profile-image-container{border-color:#444!imp
                 }
             };
 
+            // Short loading animation on every tab change
+            const lastSection = React.useRef(activeSection);
+            React.useLayoutEffect(() => {
+                if (lastSection.current === activeSection) return;
+                lastSection.current = activeSection;
+                const content = document.querySelector('.content-container');
+                const loader = document.createElement('div');
+                loader.className = 'tab-loader';
+                loader.setAttribute('aria-hidden', 'true');
+                document.querySelector('.top-tabs-wrap').appendChild(loader);
+                content.classList.add('tab-loading');
+                const done = () => { loader.remove(); content.classList.remove('tab-loading'); };
+                const timer = setTimeout(done, 1350);
+                return () => { clearTimeout(timer); done(); };
+            }, [activeSection]);
+
             const handleSectionChange = (section) => {
                 setActiveSection(section);
                 setIsMobileSidebarOpen(false);
@@ -2321,7 +2350,7 @@ body.dark-mode .content-container .profile-image-container{border-color:#444!imp
                         <p>I am Mudasir Mohammed Ibrahim, a Registered General Nurse and health researcher. I currently work on the Internal Medicine ward (M3) at <a href="https://tth.gov.gh" target="_blank" rel="noopener noreferrer">Tamale Teaching Hospital (TTH)</a>, where I provide nursing care to patients with a range of medical conditions.</p>
                         <p>My research interests are applied biostatistics, chronic disease epidemiology, nursing education and public health. I use quantitative methods to study clinical and population health questions.</p>
                         <p>Part of my work involves adapting and validating research instruments. I led the adaptation and validation of the <a href="https://www.researchgate.net/publication/399881302_Validity_and_Reliability_Study_of_a_Scale_to_Measure_Academic_Help-seeking_Behaviors_Among_Nursing_Students_in_Ghana?_tp=eyJjb250ZXh0Ijp7ImZpcnN0UGFnZSI6ImxvZ2luIiwic2Vjb25kUGFnZSI6InByb2ZpbGUifX0" target="_blank" rel="noopener noreferrer">Academic Help-Seeking Behavior Questionnaire for Nursing Students (AHSBQ-NS)</a>, derived from the <a href="https://psycnet.apa.org/doi/10.1177/0013164403258447" target="_blank" rel="noopener noreferrer">Computer Science Help-Seeking Scales developed by Pajares and colleagues (2004)</a>. It measures academic help-seeking among nursing students in Ghana. The instrument is available <a href="#" onClick={(e) => { e.preventDefault(); setActiveSection('ahsbq'); }}>here</a>.</p>
-                        <p>I also developed MedModr, an open-source, browser-based tool for mediation, moderation and conditional process analysis. It is described in <a href="https://doi.org/10.1016/j.softx.2026.102895" target="_blank" rel="noopener noreferrer">SoftwareX</a> (Elsevier). The tool needs no licence or installation and is available <a href="https://shinyhealthtools.github.io/medmodr/" target="_blank" rel="noopener noreferrer">online</a> for use on computers, tablets and mobile phones. The <a href="https://shinyopensource.github.io/medmodr-documentation/" target="_blank" rel="noopener noreferrer">documentation</a> explains how to use it and how to download it for offline use. Other tools I have built are listed in the <a href="#" onClick={(e) => { e.preventDefault(); handleSectionChange('shiny'); }}>Software</a> section.</p>
+                        <p>I also developed MedModr, an open-source, browser-based tool for mediation, moderation and conditional process analysis. The app was first published in <a href="https://doi.org/10.1016/j.softx.2026.102895" target="_blank" rel="noopener noreferrer">SoftwareX</a> (Elsevier) and has since been updated. The tool needs no licence or installation and is available <a href="https://shinyhealthtools.github.io/medmodr/" target="_blank" rel="noopener noreferrer">online</a> for use on computers, tablets and mobile phones. The <a href="https://shinyopensource.github.io/medmodr-documentation/" target="_blank" rel="noopener noreferrer">documentation</a> explains how to use it and how to download it for offline use. Other tools I have built are listed in the <a href="#" onClick={(e) => { e.preventDefault(); handleSectionChange('shiny'); }}>Software</a> section.</p>
                         <p>I welcome research collaboration, job opportunities, and other enquiries.</p>
 </div>
                           <h2 className="section-title">Employment History</h2>
