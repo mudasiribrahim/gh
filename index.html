@@ -1709,8 +1709,9 @@ body{font-weight:400}
 .page-card .top-tabs-shell{border:0;padding:0;container-type:normal;flex-wrap:wrap}
 .page-card .top-tabs{flex-wrap:wrap;justify-content:flex-end}
 .page-card .top-tabs-indicator,.page-card .top-tab i,.page-card .top-tabs-divider{display:none}
-.page-card .top-tabs .top-tab{flex:0 0 auto;padding:10px;border-radius:0;font-size:.85rem;font-weight:400;text-transform:lowercase;border-bottom:3px solid transparent}
+.page-card .top-tabs .top-tab{flex:0 0 auto;padding:10px;border-radius:0;font-size:1.07rem;font-weight:400;text-transform:lowercase;border-bottom:3px solid transparent}
 .page-card .top-tab span{display:inline!important}
+@media(min-width:761px){.page-card .top-tabs .top-tab{padding-left:8px;padding-right:8px}.brand{font-size:1.3rem}}
 .page-card .top-tab.active,.page-card .top-tab.active:hover{color:var(--accent);border-bottom-color:var(--accent)}
 .page-card .top-tab-theme{width:36px;height:36px}
 .page-card .main-content,.page-card .content-container{max-width:1100px}
@@ -1758,6 +1759,9 @@ body.dark-mode .content-container .profile-image-container{border-color:#444!imp
 .page-card .bottom-footer-left{text-align:left;align-items:flex-start;margin:0;padding-left:0}
 .page-card .bottom-footer-left .copyright-line{text-align:left;margin-left:0;padding-left:0}
 @media(max-width:760px){.page-card .bottom-footer-inner{padding-left:10px;padding-right:10px;align-items:flex-start}}
+
+.page-card .content-container :is(.bio-section p,.bio-section li,p,li){text-align:justify!important;hyphens:auto;-webkit-hyphens:auto}
+.page-card .content-container .profile-section p{text-align:center!important;hyphens:manual;-webkit-hyphens:manual}
 </style>
 </head>
 <body>
