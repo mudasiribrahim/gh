@@ -1790,6 +1790,66 @@ body:not(.dark-mode) .page-card .blog-post-meta{color:#000!important;}
 .page-card .top-tab-theme{align-self:center;margin:0 0 3px;padding:0;line-height:1}
 .page-card .top-tab-theme i,.page-card .top-tab-theme svg{display:block}
 </style>
+<style id="clear-typography-reference">
+/* Match the preceding academic homepage typography without changing layout. */
+body, h1,h2,h3,h4,h5,h6, .profile-name, .profile-name+div,
+.page-card .top-tab, .page-card .top-tab-font, .page-card .content-container,
+button,input,select,textarea, .content-container .blog-introduction p {
+ font-family: Arial, Helvetica, sans-serif !important;
+}
+body {font-size:16px; font-weight:400; line-height:1.5;}
+.page-card .top-tabs .top-tab {font-size:calc(1.0625rem * var(--cz, 1));}
+.page-card .profile-name {font-size:1.125rem !important; font-weight:700; line-height:1.3;}
+.page-card .page-title, .page-card .section-title, .page-card .content-container h2 {font-size:1.75rem !important; font-weight:700; line-height:1.25;}
+.page-card .content-container h3 {font-size:1.25rem; line-height:1.35;}
+.page-card .content-container h4 {font-size:1.125rem; line-height:1.4;}
+.page-card .bio-text, .page-card .bio-text p {font-size:1.125rem !important; line-height:1.5 !important;}
+.page-card .content-container :is(p,li,td,th) {line-height:1.5;}
+@media(max-width:600px){
+ .page-card .page-title,.page-card .section-title,.page-card .content-container h2{font-size:1.5rem !important;}
+ .page-card .bio-text,.page-card .bio-text p{font-size:1rem !important;}
+}
+
+
+.page-card .top-tabs-inner {display:flex; flex-flow:row nowrap; align-items:center; gap:16px; max-width:1280px;}
+.page-card .top-tabs-inner > .brand {flex:0 0 auto; white-space:nowrap; font-size:1.2rem;}
+.page-card .top-tabs-shell {flex:1 1 auto; width:auto; min-width:0; flex-wrap:nowrap; align-items:center;}
+.page-card .top-tabs {flex:1 1 auto; flex-wrap:nowrap; min-width:0; overflow-x:auto; justify-content:flex-start;}
+.page-card .top-tabs .top-tab {flex:0 0 auto; white-space:nowrap; padding-inline:6px; font-size:calc(.95rem * var(--cz, 1));}
+@media(max-width:1100px){.page-card .top-tabs-inner{gap:10px;padding-inline:12px}.page-card .top-tabs-inner > .brand{font-size:1rem}.page-card .top-tabs .top-tab{padding-inline:5px;font-size:.85rem}}
+@media(max-width:760px){.page-card .top-tabs-inner{gap:8px}.page-card .top-tabs-inner > .brand{font-size:clamp(.72rem,2.4vw,1rem)}.page-card .top-tabs .top-tab{flex:0 0 auto;padding:12px 8px}.page-card .top-tabs-shell{width:auto}.page-card .top-tab-theme{flex-shrink:0}}
+
+
+/* Consistent readable typography across content tabs. */
+.page-card .content-container {font-family:Arial,Helvetica,sans-serif!important;font-size:18px!important;line-height:1.5!important;text-align:left;}
+.page-card .content-container :is(p,li,td,th,blockquote,dd,dt,.bio-text,.blog-post-excerpt,.gallery-description,.gallery-note,.connect-intro,.ahs-qtext,.contact-text,.publication-list,.software-list) {font-family:Arial,Helvetica,sans-serif!important;font-size:18px!important;line-height:1.5!important;text-align:left!important;hyphens:none!important;}
+.page-card .content-container .simple-about .bio-text :is(p,li),.page-card .content-container .profile-section p {font-size:18px!important;text-align:left!important;line-height:1.5!important;}
+.page-card .content-container :is(h1,h2,.section-title,.page-title) {font-family:Arial,Helvetica,sans-serif!important;font-size:28px!important;line-height:1.25!important;text-align:left!important;}
+.page-card .content-container :is(h3,.blog-post-title,.teaching-title,.publication-year-header) {font-family:Arial,Helvetica,sans-serif!important;font-size:20px!important;line-height:1.35!important;text-align:left!important;}
+.page-card .content-container h4 {font-size:18px!important;line-height:1.4!important;text-align:left!important;}
+.page-card .content-container :is(p,li,td,th,blockquote) :is(a,strong,em,b,span):not([class]) {font-size:inherit!important;line-height:inherit!important;}
+@media(max-width:600px){.page-card .content-container,.page-card .content-container :is(p,li,td,th,blockquote,dd,dt,.bio-text,.blog-post-excerpt,.gallery-description,.gallery-note,.connect-intro,.ahs-qtext,.contact-text,.publication-list,.software-list),.page-card .content-container .simple-about .bio-text :is(p,li),.page-card .content-container .profile-section p {font-size:16px!important;} .page-card .content-container :is(h1,h2,.section-title,.page-title){font-size:24px!important;}}
+
+
+.page-card .top-tabs .top-tab { font-size: calc(1.125rem * var(--cz, 1)); }
+@media (max-width: 900px) {
+  .page-card .top-tabs .top-tab { font-size: 1rem; }
+}
+
+</style>
+<style id="sitewide-font-consistency">
+/* Shared text scale for every tab, including cards, controls and dialogs. */
+body { --site-text-size:18px; --site-heading-size:28px; --site-subheading-size:20px; }
+body .page-card :is(.content-container,.bottom-footer,.modal,.gallery-modal) {font-size:var(--site-text-size)!important;}
+body .page-card :is(.content-container,.bottom-footer,.modal,.gallery-modal) :is(div,p,li,ul,ol,span,a,b,strong,em,small,label,td,th,button,input,select,textarea,blockquote,dt,dd):not([class*="fa-"]):not([class*="icon"]) {font-size:var(--site-text-size)!important;}
+body .page-card :is(.content-container,.modal,.gallery-modal) :is(h1,h2,.page-title,.section-title) {font-size:var(--site-heading-size)!important;}
+body .page-card :is(.content-container,.modal,.gallery-modal) :is(h3,.blog-post-title,.teaching-title,.publication-year-header,.gallery-title,.app-title,.modal-title,.archive-title,.year-map-title) {font-size:var(--site-subheading-size)!important;}
+body .page-card :is(.content-container,.modal,.gallery-modal) h4 {font-size:var(--site-text-size)!important;}
+body .page-card :is(.content-container,.modal,.gallery-modal) :is(h1,h2,h3,h4,.page-title,.section-title,.blog-post-title,.teaching-title,.publication-year-header,.gallery-title,.app-title,.modal-title,.archive-title,.year-map-title) :is(span,a,strong,b,em) {font-size:inherit!important;}
+body .page-card .top-tabs .top-tab,body .page-card .top-tabs .top-tab span {font-size:18px!important;}
+@media(max-width:900px){body .page-card .top-tabs .top-tab,body .page-card .top-tabs .top-tab span {font-size:16px!important;}}
+@media(max-width:600px){body {--site-text-size:16px;--site-heading-size:24px;--site-subheading-size:20px;}}
+</style>
 </head>
 <body>
     <div id="root"></div>
