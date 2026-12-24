@@ -2079,6 +2079,15 @@ body .page-card .top-tabs-shell .top-tabs-indicator{display:none!important;}
 body .page-card .top-tabs-shell .top-tabs-tools{align-self:flex-start!important;}
 }
 </style>
+<style id="professional-mobile-typography">
+@media screen and (max-width:760px) {
+ body { --site-text-size:16px!important; --site-heading-size:20px!important; --site-subheading-size:18px!important; }
+ body .page-card .content-container { font-size:16px!important; line-height:1.6!important; }
+ body .page-card .content-container :is(input,select,textarea) { font-size:16px!important; }
+ body .page-card .top-tabs-shell .top-tabs .top-tab, body .page-card .top-tabs-shell .top-tabs .top-tab span { font-size:16px!important; }
+ body .page-card .top-tabs-wrap .top-tabs-inner > button.brand { font-size:clamp(17px,4.5vw,21px)!important; }
+}
+</style>
 </head>
 <body>
     <div id="root"></div>
