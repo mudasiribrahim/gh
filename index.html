@@ -2088,6 +2088,30 @@ body .page-card .top-tabs-shell .top-tabs-tools{align-self:flex-start!important;
  body .page-card .top-tabs-wrap .top-tabs-inner > button.brand { font-size:clamp(17px,4.5vw,21px)!important; }
 }
 </style>
+<style id="black-text-and-mobile-size">
+/* Black text (light mode). Links stay blue; text on coloured buttons stays white. */
+html body:not(.dark-mode){--text-color:#141413;--header-color:#141413;--position-color:#141413;}
+html body:not(.dark-mode) #root .page-card :is(h1,h2,h3,h4,h5,h6,p,li,td,th,div,span,small,strong,em,b,label,dt,dd,blockquote,time):not(a,a *,button,button *,[class*="fa-"],[style*="color: white"],[style*="color: rgb(255"]){color:#141413!important;}
+html body:not(.dark-mode) #root .page-card :is(button.brand,button.mobile-menu-toggle,button.top-tab:not(.active),button.top-tab:not(.active) span,button.bottom-footer-btn){color:#141413!important;}
+
+/* h-index, i10-index, Citations: original colours */
+html body:not(.dark-mode) #root#root .page-card .metrics-pill > div > div:first-child{color:#141413!important;}
+html body:not(.dark-mode) #root#root .page-card .metrics-pill > div > div:nth-child(2){color:#3498db!important;}
+html body:not(.dark-mode) #root#root .page-card .metrics-pill > div:nth-child(3) > div:nth-child(2){color:#2ecc71!important;}
+html body:not(.dark-mode) #root#root .page-card .metrics-pill > div:nth-child(5) > div:nth-child(2){color:#e74c3c!important;}
+/* Header name and menu: not bold */
+html body #root#root .page-card .top-tabs-wrap :is(button.brand,button.top-tab,button.top-tab span){font-weight:400!important;}
+/* Phones only: larger, clearer text. */
+@media screen and (max-width:760px){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+ html body{--site-text-size:17px!important;--site-heading-size:23px!important;--site-subheading-size:19px!important;}
+ html body #root .page-card :is(.content-container,.modal,.gallery-modal,.bottom-footer) :is(p,li,div,span,a,b,strong,em,small,label,td,th,button,input,select,textarea,blockquote,dt,dd):not([class*="fa-"],[class*="icon"]){font-size:17px!important;line-height:1.65!important;}
+ html body #root .page-card :is(.content-container,.modal,.gallery-modal) :is(h1,h2,.page-title,.section-title){font-size:23px!important;line-height:1.3!important;font-weight:700!important;}
+ html body #root .page-card :is(.content-container,.modal,.gallery-modal) :is(h3,.blog-post-title,.teaching-title,.publication-year-header,.gallery-title,.app-title,.modal-title){font-size:19px!important;line-height:1.4!important;font-weight:700!important;}
+ html body #root .page-card .top-tabs-shell .top-tabs :is(.top-tab,.top-tab span){font-size:18px!important;}
+ html body #root .page-card .top-tabs-shell .top-tabs .top-tab{min-height:48px;}
+}
+</style>
 </head>
 <body>
     <div id="root"></div>
@@ -2957,7 +2981,7 @@ body .page-card .top-tabs-shell .top-tabs-tools{align-self:flex-start!important;
                                 <h4 style={{ margin: '5px 0 0 0', fontSize: '0.875rem', fontWeight: '400', color: 'var(--position-color)' }}>Recent</h4>
                             </div>
                             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px', marginTop: '10px' }}>
-                                <div style={{ display: 'flex', gap: '20px', backgroundColor: 'var(--card-bg)', padding: '10px 20px', borderRadius: '30px', border: '1px solid var(--border-color)', boxShadow: '0 2px 8px rgba(0,0,0,0.05)' }}>
+                                <div className="metrics-pill" style={{ display: 'flex', gap: '20px', backgroundColor: 'var(--card-bg)', padding: '10px 20px', borderRadius: '30px', border: '1px solid var(--border-color)', boxShadow: '0 2px 8px rgba(0,0,0,0.05)' }}>
                                     <div style={{ textAlign: 'center' }}><div style={{ fontSize: '0.875rem', color: 'var(--position-color)', fontWeight: '600' }}>h-index</div><div style={{ fontSize: '1.225rem', fontWeight: '700', color: '#3498db', lineHeight: '1.2' }}>8</div></div>
                                     <div style={{ width: '1px', backgroundColor: 'var(--border-color)' }}></div>
                                     <div style={{ textAlign: 'center' }}><div style={{ fontSize: '0.875rem', color: 'var(--position-color)', fontWeight: '600' }}>i10-index</div><div style={{ fontSize: '1.225rem', fontWeight: '700', color: '#2ecc71', lineHeight: '1.2' }}>6</div></div>
