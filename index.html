@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.5/css/academicons.min.css" />
     
     <!-- Google Fonts -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
     
     <style>
         /* ===== GLOBAL RESET & VARIABLES ====== */
@@ -1917,7 +1917,7 @@ body .page-card .content-container .profile-image-container > div[role="img"] { 
 body .page-card .content-container .profile-image-container img.profile-image { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: cover !important; object-position: center !important; padding: 0 !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; display: block !important; }
 </style>
 <style id="profile-reference-frame">
-body .page-card .content-container .profile-image-container { width:246px!important; height:auto!important; aspect-ratio:246/304; max-width:100%!important; border:3px solid #aaa!important; border-radius:6px!important; padding:4px!important; background:#f5f5f5!important; margin:0 auto 15px!important; box-sizing:border-box!important; }
+body .page-card .content-container .profile-image-container { width:200px!important; height:auto!important; aspect-ratio:246/304; max-width:100%!important; border:3px solid #aaa!important; border-radius:6px!important; padding:4px!important; background:#f5f5f5!important; margin:0 auto 15px!important; box-sizing:border-box!important; }
 body .page-card .content-container .profile-image-container > div[role="img"] { border-radius:2px!important; }
 body .page-card .content-container .profile-image-container img.profile-image { object-fit:cover!important; object-position:center!important; }
 body.dark-mode .page-card .content-container .profile-image-container { background:#292929!important; border-color:#777!important; }
@@ -2100,7 +2100,7 @@ html body:not(.dark-mode) #root#root .page-card .metrics-pill > div > div:nth-ch
 html body:not(.dark-mode) #root#root .page-card .metrics-pill > div:nth-child(3) > div:nth-child(2){color:#2ecc71!important;}
 html body:not(.dark-mode) #root#root .page-card .metrics-pill > div:nth-child(5) > div:nth-child(2){color:#e74c3c!important;}
 /* Header name and menu: not bold */
-html body #root#root .page-card .top-tabs-wrap :is(button.brand,button.top-tab,button.top-tab span){font-weight:400!important;}
+html body #root#root .page-card .top-tabs-wrap :is(button.brand,button.top-tab,button.top-tab span){font-weight:700!important;}
 /* No bold anywhere, except the author name in references */
 html body #root#root#root,
 html body #root#root#root *:not([data-me],i,[class*="fa-"]),
@@ -2127,6 +2127,61 @@ html body #root#root#root .page-card .bottom-footer-inner .copyright-line{paddin
  html body #root .page-card .top-tabs-shell .top-tabs :is(.top-tab,.top-tab span){font-size:18px!important;}
  html body #root .page-card .top-tabs-shell .top-tabs .top-tab{min-height:48px;}
 }
+</style>
+
+<style id="heading-weight-update">
+/* Emphasize headings without changing their size or layout. */
+html body #root :is(h1,h2,h3,h4,h5,h6,.page-title,.section-title,.publication-year-header,.year-map-title,.blog-post-title,.teaching-title,.gallery-title,.app-title,.modal-title,.archive-title) {
+    font-weight: 600 !important;
+}
+</style>
+<style id="about-compact-spacing">
+html body #root .about-compact .content-wrapper {row-gap:0!important;margin-bottom:16px!important;}
+html body #root .about-compact .bio-text {margin-bottom:0!important;}
+html body #root .about-compact .bio-text p {margin:0 0 9px!important;}
+html body #root .about-compact .bio-text p:last-child {margin-bottom:0!important;}
+html body #root .about-compact .centered-cv-details h2 {margin:16px 0 8px!important;padding:0 0 7px!important;}
+html body #root .about-compact .centered-cv-details :is(.experience-item,.education-item) {margin-bottom:10px!important;padding-bottom:10px!important;}
+html body #root .about-compact .centered-cv-details :is(.experience-item,.education-item):last-child {margin-bottom:0!important;padding-bottom:0!important;}
+html body #root .about-compact .centered-cv-details .item-period {margin-bottom:4px!important;}
+@media(min-width:769px){html body #root .about-compact .content-wrapper {grid-template-rows:min-content 1fr;}}
+@media(max-width:768px){html body #root .about-compact .content-wrapper > .profile-section {margin-bottom:12px!important;}}
+</style>
+<style id="sitewide-compact-spacing-final">
+@media screen {
+html body #root .page-card .content-container {padding-block:24px 24px!important;}
+html body #root .page-card .content-container .section {margin-bottom:12px!important;}
+html body #root .page-card .content-container :is(h1,h2,h3,h4,h5,h6,.section-title,.page-title,.item-title,.publication-year-header,.year-map-title,.blog-post-title,.archive-title,.teaching-title,.gallery-title,.app-title,.modal-title) {font-weight:600!important;}
+html body #root .page-card .content-container :is(h1,h2) {margin-block:16px 8px!important;}
+html body #root .page-card .content-container :is(h3,h4,h5,h6) {margin-block:10px 6px!important;}
+html body #root .page-card .content-container :is(h1,h2):first-child {margin-top:0!important;}
+html body #root .page-card .content-container :is(.section,.ahs-wrap) p {margin-block:0 9px!important;}
+html body #root .page-card .content-container :is(.publication-list,.software-list) {margin-block:6px 12px!important;}
+html body #root .page-card .content-container :is(.publication-list,.software-list) li {margin-bottom:8px!important;}
+html body #root .page-card .content-container :is(.publications-container,.blog-container) {margin-top:14px!important;gap:24px!important;}
+html body #root .page-card .content-container :is(.blog-posts-list,.connect-grid,.gallery-grid) {row-gap:12px!important;margin-block:10px!important;}
+html body #root .page-card .content-container :is(.blog-post-item,.blog-introduction,.selected-month-info,.connect-intro,.teaching-header,.gallery-note,.gallery-controls,.ahs-scale,.ahs-trait) {margin-bottom:12px!important;}
+html body #root .page-card .content-container :is(.blog-post-item,.connect-card) {padding-block:10px!important;}
+html body #root .page-card .content-container .ahs-actions {margin-block:14px 8px!important;}
+html body #root .page-card .content-container .ahs-q {padding-block:10px!important;}
+html body #root .page-card .content-container .publication-group-label {font-weight:600!important;margin-block:12px 6px!important;}
+@media(max-width:760px){html body #root .page-card .content-container {padding-block:16px 20px!important;}html body #root .page-card .content-container :is(.publications-container,.blog-container) {gap:14px!important;}}
+}
+</style>
+<style id="all-headings-bold-final">
+/* Use the actual bold font weight for headings across all pages and screen sizes. */
+html body #root#root .page-card.page-card :is(h1,h2,h3,h4,h5,h6,[role="heading"],.page-title,.section-title,.item-title,.publication-year-header,.publication-group-label,.year-map-title,.blog-post-title,.archive-title,.teaching-title,.gallery-title,.app-title,.modal-title,.individual-views-title),
+html body #root#root :is(h1,h2,h3,h4,h5,h6,[role="heading"],.page-title,.section-title,.item-title,.publication-year-header,.publication-group-label,.year-map-title,.blog-post-title,.archive-title,.teaching-title,.gallery-title,.app-title,.modal-title,.individual-views-title) {
+    font-weight: 500 !important;
+}
+</style>
+<style id="final-heading-weight-fix">
+html body #root#root#root .page-card :is(h1,h2,h3,h4,h5,h6,.section-title,.page-title,.item-title,.profile-name,.publication-year-header,.year-map-title,.blog-post-title,.archive-title,.teaching-title,.gallery-title,.app-title,.modal-title,.individual-views-title,.brand,.top-tab,.top-tab span),
+html body #root#root#root :is(.mnav-title,.mnav-link,.mnav-item,.mnav-brand,.mobile-nav-link) {font-weight:500!important;}
+</style>
+<style id="professional-heading-weight">
+html body #root#root#root#root .page-card :is(h1,h2,h3,h4,h5,h6,[role="heading"],.section-title,.page-title,.item-title,.profile-name,.publication-year-header,.publication-group-label,.year-map-title,.blog-post-title,.archive-title,.teaching-title,.gallery-title,.app-title,.modal-title,.individual-views-title,.brand,.top-tab,.top-tab span),
+html body #root#root#root#root :is(.mnav-title,.mnav-link,.mnav-item,.mnav-brand,.mobile-nav-link) {font-weight:500!important;font-family:'Open Sans',Arial,sans-serif!important;}
 </style>
 </head>
 <body>
@@ -2606,13 +2661,13 @@ html body #root#root#root .page-card .bottom-footer-inner .copyright-line{paddin
 
             // ====== RENDER FUNCTIONS ======
             const renderAbout = () => (
-                <div className="section">
+                <div className="section about-compact">
                     <div className="content-wrapper">
                         <div className="profile-section">
                             <div className="profile-section">
-                                <div style={{ textAlign: 'center', marginBottom: '30px' }}>
+                                <div style={{ textAlign: 'center', marginBottom: '12px' }}>
                                     <div className="profile-image-container" style={{
-                                        position: 'relative', width: '250px', height: '300px', margin: '0 auto 20px',
+                                        position: 'relative', width: '250px', height: '300px', margin: '0 auto 12px',
                                         borderRadius: '8px', overflow: 'hidden', cursor: 'default',
                                         border: '4px solid var(--border-color)', backgroundColor: 'var(--light-bg)'
                                     }}>
@@ -2637,7 +2692,7 @@ html body #root#root#root .page-card .bottom-footer-inner .copyright-line{paddin
                                             <i className="fas fa-map-marker-alt contact-icon"></i>
                                             <span><a href="https://www.google.com/maps/place/Tamale,+Northern+Region,+Ghana" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-color)', textDecoration: 'none', fontWeight: '500' }}>Tamale, Northern Region, Ghana</a></span>
                                         </div>
-                                        <div className="profile-social-icons" style={{ marginTop: '25px', justifyContent: 'flex-start' }}>
+                                        <div className="profile-social-icons" style={{ marginTop: '12px', justifyContent: 'flex-start' }}>
                                             <a href="https://www.researchgate.net/profile/Mudasir-Ibrahim" target="_blank" rel="noopener noreferrer" className="profile-social-icon" title="ResearchGate"><i className="fab fa-researchgate"></i></a>
                                             <a href="https://aids.academia.edu/MudasirIbrahim" target="_blank" rel="noopener noreferrer" className="profile-social-icon" title="Academia"><i className="ai ai-academia"></i></a>
                                             <a href="https://orcid.org/0000-0002-9049-8222" target="_blank" rel="noopener noreferrer" className="profile-social-icon" title="ORCID"><i className="fab fa-orcid"></i></a>
@@ -2648,7 +2703,7 @@ html body #root#root#root .page-card .bottom-footer-inner .copyright-line{paddin
                                         </div>
                                     </div>
                                 </div>
-                                <div className="contact-cta" style={{ marginTop: '25px', marginBottom: '30px', padding: '15px 20px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', maxWidth: '400px', marginLeft: 'auto', marginRight: 'auto' }}>
+                                <div className="contact-cta" style={{ marginTop: '12px', marginBottom: '12px', padding: '15px 20px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', maxWidth: '400px', marginLeft: 'auto', marginRight: 'auto' }}>
                                     <p style={{ fontSize: '0.875rem', color: 'var(--text-color)', marginBottom: '15px', textAlign: 'center', lineHeight: '1.5' }}>
                                         For research collaboration, job opportunities or other enquiries:
                                     </p>
@@ -2674,11 +2729,14 @@ html body #root#root#root .page-card .bottom-footer-inner .copyright-line{paddin
                         </div>
                         <div className="bio-section">
                         <div className="bio-text">
-                        <p>I am Mudasir Mohammed Ibrahim, a Registered General Nurse and health researcher. I currently work on the Internal Medicine ward (M3) at <a href="https://tth.gov.gh" target="_blank" rel="noopener noreferrer">Tamale Teaching Hospital (TTH)</a>, where I provide nursing care to patients with a range of medical conditions.</p>
-                           <p>My research focuses on applied biostatistics, chronic disease epidemiology, nursing education and public health. My expertise covers quantitative, qualitative and mixed-methods research, and I use these approaches to study clinical and population health problems.</p>                        
-                      <p>I also have expertise in psychometrically validating research instruments so that they are reliable, valid and appropriate for the populations and settings being studied. For example, I led the adaptation and validation of the <a href="https://www.researchgate.net/publication/399881302_Validity_and_Reliability_Study_of_a_Scale_to_Measure_Academic_Help-seeking_Behaviors_Among_Nursing_Students_in_Ghana" target="_blank" rel="noopener noreferrer">Academic Help-Seeking Behavior Questionnaire for Nursing Students (AHSBQ-NS)</a>, derived from the <a href="https://psycnet.apa.org/doi/10.1177/0013164403258447" target="_blank" rel="noopener noreferrer">Computer Science Help-Seeking Scales developed by Pajares and colleagues (2004)</a>, to help measure academic help-seeking behaviours among nursing students in Ghana. The instrument is available <a href="#" onClick={(e) => { e.preventDefault(); setActiveSection('ahsbq'); }}>here</a>.</p>                        
-                            <p>I also developed MedModr, an open-source, browser-based tool for mediation, moderation and conditional process analysis. The application was first published in <a href="https://doi.org/10.1016/j.softx.2026.102895" target="_blank" rel="noopener noreferrer">SoftwareX</a> (Elsevier) and has since been updated. The tool needs no licence or installation and is available <a href="https://shinyhealthtools.github.io/medmodr/" target="_blank" rel="noopener noreferrer">online</a> for use on computers, tablets and mobile phones. The <a href="https://shinyopensource.github.io/medmodr-documentation/" target="_blank" rel="noopener noreferrer">documentation</a> explains how to use it and how to download it for offline use. Other tools I have built are listed in the <a href="#" onClick={(e) => { e.preventDefault(); handleSectionChange('shiny'); }}>Software</a> section.</p>
-                        <p>I welcome research collaboration, job opportunities, and other enquiries.</p>
+                        <p>I am Mudasir Mohammed Ibrahim, a Registered General Nurse and health researcher working on the Internal Medicine ward (M3) at <a href="https://tth.gov.gh" target="_blank" rel="noopener noreferrer">Tamale Teaching Hospital (TTH)</a>. I am also pursuing a Master of Philosophy (MPhil) in Nursing at the <a href="https://uds.edu.gh/" target="_blank" rel="noopener noreferrer">University for Development Studies (UDS)</a>.</p>
+                        <p>My clinical experience spans the care of patients with acute and chronic medical conditions, including cardiovascular, respiratory, renal, hepatic and endocrine disorders. My clinical practice informs my research interests in patient outcomes, quality of care and evidence-based nursing.</p>
+                        <p>My research interests include applied biostatistics, chronic disease epidemiology, nursing education and public health, with expertise in quantitative, qualitative and mixed-methods research and psychometric validation of research instruments.</p>
+                        <p>My research experience includes study design, statistical analysis, interpretation of findings and scientific writing. I have authored and co-authored peer-reviewed publications and serve as a reviewer for international scientific journals. I also contribute to nursing research education and support the application of appropriate research methods and statistical techniques.</p>
+                        <p>I led the adaptation and validation of the <a href="https://www.researchgate.net/publication/399881302_Validity_and_Reliability_Study_of_a_Scale_to_Measure_Academic_Help-seeking_Behaviors_Among_Nursing_Students_in_Ghana" target="_blank" rel="noopener noreferrer">Academic Help-Seeking Behavior Questionnaire for Nursing Students (AHSBQ-NS)</a> from the original scales developed by <a href="https://doi.org/10.1177/0013164403258447" target="_blank" rel="noopener noreferrer">Pajares et al. (2004)</a>.</p>
+                        <p>I also developed <a href="https://shinyhealthtools.github.io/medmodr/" target="_blank" rel="noopener noreferrer">MedModr</a>, an open-source statistical tool for mediation, moderation and conditional process analysis, published in <a href="https://doi.org/10.1016/j.softx.2026.102895" target="_blank" rel="noopener noreferrer">SoftwareX</a> (Elsevier). Other tools I have developed are available in the <a href="#" onClick={(e) => { e.preventDefault(); handleSectionChange('shiny'); }}>Software</a> section.</p>
+                        <p>My long-term professional goal is to contribute to nursing scholarship, strengthen research capacity and generate evidence that informs clinical practice, education and health policy, particularly in underserved communities.</p>
+                        <p>I welcome research collaborations, professional opportunities and other enquiries.</p>
 </div>
 <div className="centered-cv-details">
                           <h2 className="section-title">Employment History</h2>
@@ -2775,20 +2833,6 @@ html body #root#root#root .page-card .bottom-footer-inner .copyright-line{paddin
         <div className="item-description">Secretary</div>
     </li>
 </ul>
-
-<h2 className="section-title">Current Advisors</h2>
-<div className="education-list" style={{ lineHeight: '1.3', marginBottom: '2.5rem' }}>
-    <div style={{ fontSize: '0.875rem', color: 'var(--text-color)', marginBottom: '10px' }}>Abubakari Wuni [<a href="https://www.researchgate.net/profile/Abubakari-Wuni" style={{ color: 'var(--nav-hover)', textDecoration: 'none' }}>webpage</a>]</div>
-    <div style={{ fontSize: '0.875rem', color: 'var(--text-color)', marginBottom: '10px' }}>Iddrisu Mohammed Sisala [<a href="https://www.researchgate.net/profile/Iddrisu-Sisala" style={{ color: 'var(--nav-hover)', textDecoration: 'none' }}>webpage</a>]</div>
-</div>
-
-<h3 style={{ fontSize: '1.2688rem', fontWeight: '600', color: 'var(--header-color)', margin: '20px 0 15px', borderBottom: '2px solid var(--border-color)', paddingBottom: '8px' }}>Current Mentees (Research and Biostatistics)</h3>
-<div className="education-list" style={{ lineHeight: '1.3', fontSize: '0.875rem' }}>
-    <div style={{ fontSize: '0.875rem', color: 'var(--text-color)', marginBottom: '10px' }}>Edna Die [<a href="https://www.researchgate.net/profile/Edna-Die" aria-label="View Edna Die's profile" style={{ color: 'var(--nav-hover)', textDecoration: 'none' }}>webpage</a>]</div>
-    <div style={{ fontSize: '0.875rem', color: 'var(--text-color)', marginBottom: '10px' }}>Abdul-Malik Seidu [<a href="https://www.researchgate.net/profile/Abdul-Malik-Seidu-2" aria-label="View Abdul-Malik Seidu's profile" style={{ color: 'var(--nav-hover)', textDecoration: 'none' }}>webpage</a>]</div>
-    <div style={{ fontSize: '0.875rem', color: 'var(--text-color)', marginBottom: '10px' }}>Abdul Latif Abdul Rahaman [<a href="https://www.researchgate.net/profile/Abdul-Rahaman-7" aria-label="View Abdul Latif Abdul Rahaman's profile" style={{ color: 'var(--nav-hover)', textDecoration: 'none' }}>webpage</a>]</div>
-    <div style={{ fontSize: '0.875rem', color: 'var(--text-color)', marginBottom: '10px' }}>Benjamin Laari Likibi [<a href="https://orcid.org/0009-0007-3573-5225" aria-label="View Benjamin Laari Likibi's profile" style={{ color: 'var(--nav-hover)', textDecoration: 'none' }}>webpage</a>]</div>
-</div>
 
 <h2 className="section-title">Peer Review</h2>
 <ul className="education-list">
@@ -3047,7 +3091,7 @@ html body #root#root#root .page-card .bottom-footer-inner .copyright-line{paddin
                                 ).map((block, i, blocks) => (
                                     <React.Fragment key={block.year + block.type}>
                                         {(i === 0 || blocks[i - 1].type !== block.type) && (
-                                            <div style={{ fontWeight: '600', fontSize: '0.875rem', margin: i === 0 ? '0 0 8px' : '30px 0 8px', color: 'var(--header-color)' }}>{block.type === 'software' ? 'Software' : 'Research Articles'}</div>
+                                            <div className="publication-group-label" style={{ fontWeight: '600', fontSize: '0.875rem', margin: i === 0 ? '0 0 8px' : '30px 0 8px', color: 'var(--header-color)' }}>{block.type === 'software' ? 'Software' : 'Research Articles'}</div>
                                         )}
                                         <div id={i === 0 || blocks[i - 1].year !== block.year ? `year-${block.year}` : undefined} className="publication-year-section">
                                             <div className="publication-year-header">{block.year} <span style={{ fontSize: '0.875rem', marginLeft: '10px', fontWeight: 'normal' }}>({block.list.length} publication{block.list.length !== 1 ? 's' : ''})</span></div>
