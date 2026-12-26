@@ -4229,7 +4229,7 @@ html body #root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tab
                                             removeSelectors.forEach(selector => { const elements = contentClone.querySelectorAll(selector); elements.forEach(el => el.remove()); });
                                             printWindow.document.write(contentClone.innerHTML);
                                         }
-                                        printWindow.document.write(`<div class="print-website-note"><i class="fas fa-globe" style="margin-right: 8px;"></i><strong>For more information, updates, and the latest content, visit official website:</strong><br><a href="https://mudasiribrahim.github.io/gh/">https://mudasiribrahim.github.io/gh/</a><br><br><small>© ${new Date().getFullYear()} Mudasir Mohammed Ibrahim. All Rights Reserved.</small><br><small>Printed: ${new Date().toLocaleString()}</small></div>`);
+                                        printWindow.document.write(`<div class="print-website-note"><i class="fas fa-globe" style="margin-right: 8px;"></i><strong>For more information, updates, and the latest content, visit official website:</strong><br><a href="https://www.mudasiribrahim.com">www.mudasiribrahim.com</a> / <a href="https://mudasiribrahim.github.io/gh/">https://mudasiribrahim.github.io/gh/</a><br><br><small>© ${new Date().getFullYear()} Mudasir Mohammed Ibrahim. All Rights Reserved.</small><br><small>Printed: ${new Date().toLocaleString()}</small></div>`);
                                         printWindow.document.write('</body></html>');
                                         printWindow.document.close();
                                         printWindow.onload = function() { printWindow.print(); printWindow.close(); };
