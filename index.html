@@ -4254,5 +4254,50 @@ html body #root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tab
         apply();
     })();
     </script>
+<style id="pinned-nav-on-scroll">
+@media screen {
+/* clip-path would cut off a fixed child, so it is lifted while pinned */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck{clip-path:none!important;box-shadow:none!important;z-index:1000!important}
+/* Desktop: only the tabs and theme selector stay; name and social icons scroll away */
+@media (min-width:901px){
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck .top-tabs-inner{padding-top:var(--nav-space)!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck .top-tabs-inner .top-tabs-shell{position:fixed!important;top:0;left:0;right:0;z-index:1000;box-sizing:border-box!important;width:100%!important;min-width:0!important;margin:0!important;padding-inline:max(16px,calc((100% - 760px)/2))!important;background:#1f242d!important;clip-path:none!important;box-shadow:0 3px 10px rgba(0,0,0,.25)!important;overflow-x:auto}
+}
+/* Phones and tablets: tabs and theme selector live in the menu, so keep the menu button */
+@media (max-width:900px){
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck{padding-top:var(--nav-space)!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck .top-tabs-inner{position:fixed!important;top:0;left:0;right:0;z-index:1000;width:100%!important;max-width:none!important;margin:0!important;padding:6px 16px!important;justify-content:flex-end!important;background:#1f242d!important;max-height:100vh;max-height:100dvh;overflow-y:auto;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck .top-tabs-inner button.brand,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck .header-social{display:none!important}
+}
+}
+</style>
+<script id="pinned-nav-script">
+(function () {
+    var space = 0, wide = window.matchMedia('(min-width:901px)');
+    function update() {
+        var header = document.querySelector('.top-tabs-wrap');
+        if (!header) return;
+        var stuck = header.classList.contains('nav-stuck');
+        var inner = header.querySelector('.top-tabs-inner');
+        if (!stuck) {
+            /* measure the original layout while it is still in place */
+            if (wide.matches) space = header.querySelector('.top-tabs-shell').offsetHeight;
+            else if (!header.querySelector('.mobile-menu-open')) space = inner.offsetHeight;
+        }
+        var y = window.pageYOffset;
+        var next = wide.matches ? y > 0 : y > space;
+        if (next !== stuck) {
+            header.style.setProperty('--nav-space', space + 'px');
+            header.classList.toggle('nav-stuck', next);
+        }
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', function () {
+        var header = document.querySelector('.top-tabs-wrap');
+        if (header) header.classList.remove('nav-stuck');
+        update();
+    });
+})();
+</script>
 </body>
 </html>
