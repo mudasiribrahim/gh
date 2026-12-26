@@ -2434,6 +2434,31 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell .top-tabs-tools {flex:0 0 auto!important;}
 }
 </style>
+<style id="restored-bold-headings">
+html body #root#root#root#root#root#root :is(h1,h2,h3,h4,h5,h6,.page-title,.section-title,.item-title,.gallery-title,.modal-title,.archive-title,.blog-post-title,.individual-views-title,.app-title,.year-map-title,.teaching-title,.publication-year-header) { font-weight: 700 !important; }
+</style>
+
+<style id="classic-academic-links">
+/* Underlined text hyperlinks, with accessible contrast in both themes. */
+html body #root#root#root#root#root#root#root .page-card a[href]:not(.profile-social-icon,.top-tab,.brand,.ahs-btn,.app-link,.featured-link,.certificate-link):not(.header-social a) {
+ color:#0645ad!important; text-decoration:underline!important; text-underline-offset:2px; text-decoration-thickness:1px; border-bottom-color:transparent!important;
+}
+html body.dark-mode #root#root#root#root#root#root#root .page-card a[href]:not(.profile-social-icon,.top-tab,.brand,.ahs-btn,.app-link,.featured-link,.certificate-link):not(.header-social a) {color:#8ab4f8!important;}
+html body #root#root#root#root#root#root#root .page-card a[href]:not(.profile-social-icon,.top-tab,.brand,.ahs-btn,.app-link,.featured-link,.certificate-link):not(.header-social a) :is(span,strong,b,i) {color:inherit!important;}
+</style>
+<style id="three-way-theme-control">
+.theme-choice-pill {display:inline-flex;align-items:center;flex:0 0 auto;gap:2px;padding:3px;border:1px solid #e2e8f0;border-radius:999px;background:#f5f7fa;white-space:nowrap;}
+.theme-choice-pill .theme-choice-button {display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:transparent;color:#64748b;cursor:pointer;transition:background .18s ease,color .18s ease,box-shadow .18s ease;}
+.theme-choice-pill .theme-choice-button svg {width:16px;height:16px;display:block;pointer-events:none;}
+.theme-choice-pill .theme-choice-button:hover {background:#e8edf3;color:#173c60;}
+.theme-choice-pill .theme-choice-button.selected {background:#dce7f1;color:#173c60;box-shadow:0 1px 2px #173c6014;}
+.theme-choice-pill .theme-choice-button:focus-visible {outline:2px solid #64748b;outline-offset:1px;}
+body.dark-mode .theme-choice-pill {background:#202832;border-color:#394553;}
+body.dark-mode .theme-choice-pill .theme-choice-button {color:#aab8c8;}
+body.dark-mode .theme-choice-pill .theme-choice-button:hover {background:#303d4d;color:#e0efff;}
+body.dark-mode .theme-choice-pill .theme-choice-button.selected {background:#3b526a;color:#e0efff;}
+@media(prefers-reduced-motion:reduce){.theme-choice-pill .theme-choice-button{transition:none;}}
+</style>
 </head>
 <body>
     <div id="root"></div>
@@ -2582,7 +2607,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
                         <a className="ahs-btn" href="https://archive.org/download/ahsbq-ns-instrument/AHSBQ-NS%20instrument.zip" download><i className="fas fa-file-download"></i> Download the Questionnaire</a>
                     </p>
                     <p>
-                        <em><strong>Source (Published article):</strong></em> Ibrahim, M. M., Monne, R., Tawiah, B. C., Adam, H., Abukari, M. S., Salifu, R., Sisala, I. M., &amp; Wuni, A. (2026). Validity and Reliability Study of a Scale to Measure Academic Help-seeking Behaviors Among Nursing Students in Ghana. <em>Journal of Education and Research in Nursing</em>, 23(1), 1–10.{' '}
+                        <em><strong>Source (Published article):</strong></em> <strong data-me>Ibrahim, M. M.</strong>, Monne, R., Tawiah, B. C., Adam, H., Abukari, M. S., Salifu, R., Sisala, I. M., &amp; Wuni, A. (2026). Validity and Reliability Study of a Scale to Measure Academic Help-seeking Behaviors Among Nursing Students in Ghana. <em>Journal of Education and Research in Nursing</em>, 23(1), 1–10.{' '}
                         <a href="https://doi.org/10.14744/jern.2025.70745" target="_blank" rel="noopener noreferrer">DOI Link</a> | <a href="https://www.researchgate.net/publication/399881302_Validity_and_Reliability_Study_of_a_Scale_to_Measure_Academic_Help-seeking_Behaviors_Among_Nursing_Students_in_Ghana" target="_blank" rel="noopener noreferrer">Other Link</a>
                     </p>
 
@@ -2725,12 +2750,23 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
             const [selectedMonth, setSelectedMonth] = useState(null);
             const [filteredPosts, setFilteredPosts] = useState([]);
             const [activeDropdown, setActiveDropdown] = useState(null);
-            const [darkMode, setDarkMode] = useState(() => {
-                const savedTheme = localStorage.getItem('theme-pref-v2');
-                if (savedTheme === 'dark') { document.body.classList.add('dark-mode'); return true; }
-                if (savedTheme === 'light') { document.body.classList.remove('dark-mode'); return false; }
-                document.body.classList.remove('dark-mode'); return false;
+            const [themeChoice, setThemeChoice] = useState(() => {
+                try { return localStorage.getItem('theme-pref-v2') || 'system'; } catch (e) { return 'system'; }
             });
+            const [darkMode, setDarkMode] = useState(() => themeChoice === 'dark' || (themeChoice === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches));
+            useEffect(() => {
+                const media = window.matchMedia('(prefers-color-scheme: dark)');
+                const apply = () => {
+                    const dark = themeChoice === 'dark' || (themeChoice === 'system' && media.matches);
+                    setDarkMode(dark);
+                    document.body.classList.toggle('dark-mode', dark);
+                };
+                apply();
+                try { localStorage.setItem('theme-pref-v2', themeChoice); } catch (e) {}
+                if (media.addEventListener) media.addEventListener('change', apply);
+                else media.addListener(apply);
+                return () => { if (media.removeEventListener) media.removeEventListener('change', apply); else media.removeListener(apply); };
+            }, [themeChoice]);
 
             const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
@@ -2754,18 +2790,6 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
             useEffect(() => {
                 try { localStorage.setItem('font-scale-v4', String(fontScale)); } catch (e) {}
             }, [fontScale]);
-
-            const toggleTheme = () => {
-                const newDarkMode = !darkMode;
-                setDarkMode(newDarkMode);
-                if (newDarkMode) {
-                    document.body.classList.add('dark-mode');
-                    localStorage.setItem('theme-pref-v2', 'dark');
-                } else {
-                    document.body.classList.remove('dark-mode');
-                    localStorage.setItem('theme-pref-v2', 'light');
-                }
-            };
 
             // Show the loading indicator on every navigation click.
             const [tabLoadCount, setTabLoadCount] = useState(0);
@@ -3231,13 +3255,13 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
                     ` Wuni, A.,  <strong data-me>Ibrahim, M. M.</strong>, Sisala, I. M., & Iddrisu, M. (2026). Missed Nursing Care and Associated Factors Among Nurses Working in Critical Care Units in Northern Ghana.<em> Scientific Reports</em>, XXXX: XXXX. doi: <a href=" https://doi.org/10.1038/s41598-026-76550-5" target="_blank" rel="noopener noreferrer" className="doi-link"> 10.1038/s41598-026-76550-5</a>`,
                     ` Chanayireh, L., Yakubu, Z., Puotege, S. K., Asakiya, B., Tusungu, M.,  <strong data-me>Ibrahim, M. M.</strong>, Sisala, I. M., & Wuni, A. (2026). Association between Emotional Intelligence and Work Outcomes among Midwives in Northern Ghana: A Path Analysis Study.<em> Journal of Nursing Management</em>, 2026:6200182. doi: <a href=" https://doi.org/10.1155/jonm/6200182" target="_blank" rel="noopener noreferrer" className="doi-link">10.1155/jonm/6200182</a>`,
                     ` Yakubu, H., <strong data-me>Ibrahim, M. M.</strong>, Haruna, S., Mustapha, H., Azure, C. A., Mohammed, R., Sisala, I. M., & Wuni, A. (2026). Factors influencing early initiation of antenatal care among pregnant women in northern Ghana.<em> International Journal of Midwifery and Women's Health</em>, 1:2. doi: <a href=" https://doi.org/10.12968/ijmw.2025.0016" target="_blank" rel="noopener noreferrer" className="doi-link">10.12968/ijmw.2025.0016</a>`,
-                    ` Japiong, M., Landy, C. K., Fox, M. T., Mensah, J., Adatara, P., &  <strong>Ibrahim, M. M</strong>.  (2026). Understanding the healthcare services and social support needs of patients with end-stage kidney disease in Ghana.<em> BMC Nephrology</em>, 27:435. doi: <a href=" https://doi.org/10.1186/s12882-026-05054-1" target="_blank" rel="noopener noreferrer" className="doi-link">10.1186/s12882-026-05054-1</a>`,
-                    ` Nukpezah, R. N., Tadri, M., Evans, R. A., Niyagnan, T. N., &  <strong>Ibrahim, M. M</strong>.  (2026). The effect of night shift work on daytime sleepiness and physiological health among pediatric nurses in Northern Ghana: a cross-sectional survey.<em> Scientific Reports</em>, 16:21569. doi: <a href="https://doi.org/10.1038/s41598-026-52977-8" target="_blank" rel="noopener noreferrer" className="doi-link">10.1038/s41598-026-52977-8</a>`,
+                    ` Japiong, M., Landy, C. K., Fox, M. T., Mensah, J., Adatara, P., &  <strong data-me>Ibrahim, M. M.</strong>  (2026). Understanding the healthcare services and social support needs of patients with end-stage kidney disease in Ghana.<em> BMC Nephrology</em>, 27:435. doi: <a href=" https://doi.org/10.1186/s12882-026-05054-1" target="_blank" rel="noopener noreferrer" className="doi-link">10.1186/s12882-026-05054-1</a>`,
+                    ` Nukpezah, R. N., Tadri, M., Evans, R. A., Niyagnan, T. N., &  <strong data-me>Ibrahim, M. M.</strong>  (2026). The effect of night shift work on daytime sleepiness and physiological health among pediatric nurses in Northern Ghana: a cross-sectional survey.<em> Scientific Reports</em>, 16:21569. doi: <a href="https://doi.org/10.1038/s41598-026-52977-8" target="_blank" rel="noopener noreferrer" className="doi-link">10.1038/s41598-026-52977-8</a>`,
                     ` Monne, R., <strong data-me>Ibrahim, M. M.</strong>, Wuni, A., Issah, B., Atirekpere, F. A., Abdul-Razak, M., Abdul Rahaman, A., & Sisala, I. M.  (2026). The Effect of Social Media Use on Nursing Students' General Fatigue: The Mediating Roles of Academic Engagement and Academic Procrastination.<em> International Journal of Africa Nursing Sciences</em>, 25:101035. doi: <a href="https://doi.org/10.1016/j.ijans.2026.101035" target="_blank" rel="noopener noreferrer" className="doi-link">10.1016/j.ijans.2026.101035</a>`,
                     ` <strong data-me>Ibrahim, M. M.</strong>, Sisala, I. M., Puotege, S. K., Tusungu, M., Asakiya, B., Yakubu, Z., Chanayireh, L., & Wuni, A. (2026). Work engagement and its relationship with workplace performance among midwives in public health facilities: A cross-sectional study.<em> International Journal of Africa Nursing Sciences</em>, 24:101028. doi: <a href="https://doi.org/10.1016/j.ijans.2026.101028" target="_blank" rel="noopener noreferrer" className="doi-link">10.1016/j.ijans.2026.101028</a>`,
                     `Monne, R., <strong data-me>Ibrahim, M. M.</strong>, Alhassan, A., Abdul Kadir, A. B., Christiana, A., Jambedu, A. A., Owusu, S., Christopher, A., Abdulai, A., & Wuni, A. (2026). Lifetime Prevalence, Patterns, and Associated Factors of Psychoactive Substance Abuse Among Commercial Male Tricycle Drivers in Northern Ghana: A Cross-Sectional Survey.<em> Pan African Science Journal</em>, 1(6), 1-16. doi: <a href="https://doi.org/10.47787/stzvwm55" target="_blank" rel="noopener noreferrer" className="doi-link">10.47787/stzvwm55</a>`,
                     `Sisala, I. M., <strong data-me>Ibrahim, M. M.</strong>, Abdul Rahaman, A., Mustapha, F. A., Mohammed, A., & Wuni, A. (2026). Oxygen therapy: Knowledge, attitude, practices, and barriers among nurses and midwives at Tamale Teaching Hospital.<em> International Journal of Africa Nursing Sciences</em>, 24:100998. doi: <a href="https://doi.org/10.1016/j.ijans.2026.100998" target="_blank" rel="noopener noreferrer" className="doi-link">10.1016/j.ijans.2026.100998</a>`,
-                    `<strong data-me>Ibrahim, M. M. </strong>, Monne, R., Tawiah, B. C., Adam, H., Abukari, M. S., Salifu, R., Sisala, I. M., & Wuni, A. (2026). Validity and Reliability Study of a Scale to Measure Academic Help-seeking Behaviors Among Nursing Students in Ghana.<em> Journal of Education and Research in Nursing</em>, 23(1), 1-10. doi: <a href="https://dx.doi.org/10.14744/jern.2025.70745" target="_blank" rel="noopener noreferrer" className="doi-link">10.14744/jern.2025.70745</a>`,
+                    `<strong data-me>Ibrahim, M. M.</strong>, Monne, R., Tawiah, B. C., Adam, H., Abukari, M. S., Salifu, R., Sisala, I. M., & Wuni, A. (2026). Validity and Reliability Study of a Scale to Measure Academic Help-seeking Behaviors Among Nursing Students in Ghana.<em> Journal of Education and Research in Nursing</em>, 23(1), 1-10. doi: <a href="https://dx.doi.org/10.14744/jern.2025.70745" target="_blank" rel="noopener noreferrer" className="doi-link">10.14744/jern.2025.70745</a>`,
                     `Iddrisu, M., Sisala, I. M., <strong data-me>Ibrahim, M. M.</strong>, & Wuni, A. (2026). Predictive analysis of the relationship between nurses' attitudes toward patient safety and missed nursing care. <em>BMC Nursing</em>, 25(61), 1-12. doi: <a href="https://doi.org/10.1186/s12912-025-04224-0" target="_blank" rel="noopener noreferrer" className="doi-link">10.1186/s12912-025-04224-0</a>`,
                     `Wuni, A., <strong data-me>Ibrahim, M. M.</strong>, Tonlaar, P. S., Sisala, I. M., Awal, I., Nyarko, B. A., Abdulai, A., Mohammed, S., & Salisu, W. J. (2025). Patterns and temporal trends in childhood cancer incidence in northern Ghana: evidence from medical records, 2016 to 2023. <em>BMC Pediatrics</em>, 25(745). doi: <a href="https://doi.org/10.1186/s12887-025-06141-2" target="_blank" rel="noopener noreferrer" className="doi-link">10.1186/s12887-025-06141-2</a>`,
                     `<strong data-me>Ibrahim, M. M.</strong>, Abdul-Rahaman, F., Sayibu, M. S., Alhassan, D. N., Awudu, R. T., Mohammed, I. S., Wuni, A., & Abdulai, A. (2025). Assessing the impact of nurses' patient safety competencies on key performance indicators (KPIs) for patient safety outcomes at Tamale Teaching Hospital: The mediating role of leadership and barriers to competency development. <em>BMC Health Services Research</em>, 25(1176), 1-13. doi: <a href="https://doi.org/10.1186/s12913-025-13384-3" target="_blank" rel="noopener noreferrer" className="doi-link">10.1186/s12913-025-13384-3</a>`,
@@ -3322,7 +3346,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
                                     <div style={{ width: '1px', backgroundColor: 'var(--border-color)' }}></div>
                                     <div style={{ textAlign: 'center' }}><div style={{ fontSize: '0.875rem', color: 'var(--position-color)', fontWeight: '600' }}>i10-index</div><div style={{ fontSize: '1.225rem', fontWeight: '700', color: '#2ecc71', lineHeight: '1.2' }}>6</div></div>
                                     <div style={{ width: '1px', backgroundColor: 'var(--border-color)' }}></div>
-                                    <div style={{ textAlign: 'center' }}><div style={{ fontSize: '0.875rem', color: 'var(--position-color)', fontWeight: '600' }}>Citations</div><div style={{ fontSize: '1.225rem', fontWeight: '700', color: '#e74c3c', lineHeight: '1.2' }}>236</div></div>
+                                    <div style={{ textAlign: 'center' }}><div style={{ fontSize: '0.875rem', color: 'var(--position-color)', fontWeight: '600' }}>Citations</div><div style={{ fontSize: '1.225rem', fontWeight: '700', color: '#e74c3c', lineHeight: '1.2' }}>237</div></div>
                                 </div>
                                 <a href="https://scholar.google.com/citations?user=xEFzAvgAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.875rem', color: 'var(--position-color)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px', opacity: '0.7', transition: 'opacity 0.2s ease' }}
                                     onMouseOver={(e) => e.target.style.opacity = '1'} onMouseOut={(e) => e.target.style.opacity = '0.7'}>
@@ -4095,23 +4119,13 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
                                 </nav>
                                     <div className="top-tabs-tools">
                                     <span className="top-tabs-divider" aria-hidden="true"></span>
-                                    <button
-                                        type="button"
-                                        className="top-tab-theme"
-                                        onClick={toggleTheme}
-                                        title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-                                        aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-                                    >
-                                        {darkMode ? (
-                                            <i className="fas fa-sun"></i>
-                                        ) : (
-                                            <svg style={{ width: "calc(20px * var(--cz, 1))", height: "calc(20px * var(--cz, 1))" }} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                                <path d="M17.5 14.2A8 8 0 1 1 9.8 3.5a6.6 6.6 0 0 0 7.7 10.7z" />
-                                                <path d="M19 2.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z" />
-                                                <path d="M21.6 10.2l.45 1.15 1.15.45-1.15.45-.45 1.15-.45-1.15-1.15-.45 1.15-.45z" />
-                                            </svg>
-                                        )}
-                                    </button>
+                                    <div className="theme-choice-pill" role="group" aria-label="Colour theme">
+                                        {['system','light','dark'].map(mode => (
+                                            <button key={mode} type="button" className={'theme-choice-button' + (themeChoice === mode ? ' selected' : '')} onClick={() => setThemeChoice(mode)} aria-pressed={themeChoice === mode} title={mode === 'system' ? 'System theme' : mode === 'light' ? 'Light theme' : 'Dark theme'} aria-label={mode === 'system' ? 'System theme' : mode === 'light' ? 'Light theme' : 'Dark theme'}>
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{mode === 'system' ? <><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></> : mode === 'light' ? <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></> : <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>}</svg>
+                                            </button>
+                                        ))}
+                                    </div>
                                     </div>
                             </div>
                             <div className="header-social"><a href="https://www.facebook.com/mudassiribrahim81" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><i className="fab fa-facebook-f"></i></a><a href="https://x.com/WhizMuda" target="_blank" rel="noopener noreferrer" aria-label="Twitter (X)" title="Twitter (X)"><i className="fab fa-twitter"></i></a><a href="https://www.youtube.com/@mudasirmohammedibrahim1026" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><i className="fab fa-youtube"></i></a><a href="https://www.instagram.com/mudassiribrahim81" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i className="fab fa-instagram"></i></a><a href="https://linkedin.com/in/mudasir-mohammed-ibrahim-16b5141b0" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i className="fab fa-linkedin-in"></i></a></div>
