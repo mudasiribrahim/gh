@@ -103,7 +103,7 @@
         }
 
 
-        /* ====== BACKDROP: academic design outside the card (navy, burgundy, gold) ====== */
+        /* ====== BACKDROP: academic design outside the card (navy and slate blue) ====== */
         body::before {
             content: "";
             position: fixed;
@@ -129,12 +129,12 @@
             display: flex;
             flex-direction: column;
             background-color: var(--bg-color, #ffffff);
-            border: 1px solid rgba(201, 162, 39, 0.65);
+            border: 1px solid rgba(140, 163, 184, 0.65);
             border-radius: 8px;
             box-shadow: 0 14px 44px rgba(0, 0, 0, 0.40), 0 2px 8px rgba(0, 0, 0, 0.25);
             overflow: clip; /* keeps rounded corners without breaking the sticky header */
         }
-        body.dark-mode .page-card { border-color: rgba(201, 162, 39, 0.40); box-shadow: 0 14px 44px rgba(0, 0, 0, 0.7); }
+        body.dark-mode .page-card { border-color: rgba(140, 163, 184, 0.40); box-shadow: 0 14px 44px rgba(0, 0, 0, 0.7); }
         .page-card .app-layout { min-height: 0; flex: 1 0 auto; }
         .page-card .main-content { flex: 1 1 auto; max-width: 100%; min-height: 0; }
         @media (max-width: 600px) {
@@ -1775,6 +1775,14 @@ body .page-card .content-container ul.publication-list li a[href],body .page-car
 
 body .page-card .content-container a.profile-social-icon,body .page-card .content-container a.profile-social-icon:visited,body .page-card .content-container a.profile-social-icon i{color:#0b3d66!important}
 body.dark-mode .page-card .content-container a.profile-social-icon,body.dark-mode .page-card .content-container a.profile-social-icon i{color:#8cc4ee!important}
+
+.news-year {font-size:1rem; font-weight:600; margin:16px 0 10px;}
+.news-entry {margin:0 0 18px; overflow-wrap:anywhere;}
+.news-entry p {margin:0 0 5px; line-height:1.55;}
+.news-entry a {color:var(--nav-hover); text-decoration:none;}
+.news-entry a:hover {text-decoration:underline;}
+.news-entry .fa-external-link-alt {font-size:.75em;}
+.news-meta {font-size:.875rem; color:var(--position-color);}
 </style>
 <style>
 /* ===== CLEAR BLACK TEXT (light mode) ===== */
@@ -2182,6 +2190,250 @@ html body #root#root#root .page-card .top-tabs-wrap .top-tabs-inner > button.bra
  html body #root#root#root .page-card .top-tabs-wrap .top-tabs-shell .top-tabs {justify-content:flex-start!important;}
 }
 </style>
+<style id="narrow-content">
+/* Narrower content, original layout. Change --site-width to adjust. */
+:root{--site-width:820px}
+html body .page-card :is(.main-content,.content-container,.top-tabs-inner,.bottom-footer-inner){max-width:var(--site-width)!important;margin-left:auto!important;margin-right:auto!important}
+/* Fit every menu item in the narrower header */
+@media(min-width:761px){
+html body #root#root#root#root .page-card .top-tabs-wrap .top-tabs-inner{flex-wrap:wrap!important;row-gap:0!important}
+html body #root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell{flex:1 1 100%!important;justify-content:space-between!important}
+html body #root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell .top-tabs{flex-wrap:wrap!important;justify-content:flex-start!important;overflow:visible!important}
+html body #root#root#root#root .page-card .top-tabs-wrap .top-tabs-inner button.brand{padding-top:12px!important}
+}
+/* Slimmer Year Map, more room for references */
+@media(min-width:901px){
+body .page-card .default-publications-layout .publications-container{gap:18px!important}
+body .page-card .default-publications-layout .year-map-sidebar{flex:0 0 138px!important;width:138px!important;min-width:0!important;box-sizing:border-box!important;padding-left:8px!important}
+body .page-card .default-publications-layout .year-map-container{padding-left:12px!important}
+}
+/* Tighter spacing between content and headings, all tabs */
+@media(min-width:641px){body .page-card .content-wrapper{grid-template-rows:auto 1fr!important}}
+html body #root .page-card .content-container{padding-top:24px!important;padding-bottom:24px!important}
+html body #root .page-card .content-container :is(h1,h2,h3,h4){margin-top:18px!important;margin-bottom:8px!important}
+html body #root .page-card .content-container :is(h1,h2,h3,h4):first-child{margin-top:0!important}
+html body #root .page-card .content-container :is(.section,.content-wrapper,.centered-cv-details,.publications-container,.connect-intro){margin-top:0!important;margin-bottom:12px!important;padding-top:0!important}
+html body #root .page-card .content-container .bio-text>:last-child{margin-bottom:0!important}
+html body #root .page-card .content-container .content-wrapper{row-gap:0!important}
+html body #root#root .page-card .content-container .centered-cv-details{margin-top:20px!important}
+html body #root .page-card .content-container :is(h1,h2,h3,h4){padding-top:0!important}
+html body #root .page-card .content-container .content-wrapper .bio-section>.bio-text{margin-bottom:0!important}
+html body #root .page-card .content-container li:is(.experience-item,.education-item,.publication-item,[class$="-item"]){margin-bottom:10px!important;padding-bottom:10px!important}
+html body #root .page-card .content-container li[class$="-item"]:last-child{margin-bottom:0!important;padding-bottom:0!important;border-bottom:0!important}
+html body #root .page-card .content-container ul[class$="-list"]{margin-bottom:0!important}
+/* Compact spacing for all content */
+html body #root#root .page-card .content-container p{margin-top:0!important;margin-bottom:8px!important}
+html body #root#root .page-card .content-container p:last-child{margin-bottom:0!important}
+html body #root#root .page-card .content-container li{margin-bottom:6px!important;padding-bottom:0!important}
+html body #root#root .page-card .content-container li[class$="-item"]{margin-bottom:8px!important;padding-bottom:8px!important}
+html body #root#root .page-card .content-container li[class$="-item"]:last-child{margin-bottom:0!important;padding-bottom:0!important}
+html body #root#root .page-card .content-container li[class$="-item"]>div{margin-top:0!important;margin-bottom:2px!important}
+html body #root#root .page-card .content-container :is(.blog-post-item,.teaching-item,.gallery-info,.connect-card,.featured){margin-bottom:12px!important}
+html body #root#root .page-card .content-container :is(.blog-post-item,.teaching-item,.connect-card){padding-top:10px!important;padding-bottom:10px!important}
+html body #root#root .page-card .content-container :is(.gallery-grid,.connect-grid,.featured){gap:14px!important;margin-top:12px!important}
+html body #root#root .page-card .content-container .connect-grid{gap:0!important;margin:0 0 12px!important}
+html body #root#root .page-card .content-container .connect-card{margin:0!important;padding-top:8px!important;padding-bottom:8px!important;min-height:0!important}
+html body #root#root .page-card .content-container :is(.teaching-container,.teaching-header,.coming-soon-badge,.teaching-content,.teaching-contact-info){margin-top:0!important;margin-bottom:8px!important;padding-top:0!important;padding-bottom:0!important;min-height:0!important}
+/* Blog month filter matches the Year Map */
+html body #root#root .page-card .default-blog-layout .archive-section{border:0!important;border-left:2px solid var(--border-color)!important;padding:4px 0 4px 12px!important;margin:0 0 0 8px!important;background:transparent!important;overflow:visible!important}
+html body #root#root .page-card .default-blog-layout .archive-title{font-size:14px!important;font-weight:700!important;letter-spacing:1.2px;text-transform:uppercase;color:var(--position-color)!important;border:0!important;padding:0!important;margin:0 0 14px!important}
+html body #root#root .page-card .default-blog-layout .archive-title i{display:none!important}
+html body #root#root .page-card .default-blog-layout .archive-list li.archive-item[class]{margin:0 0 2px!important;padding:0!important;list-style:none}
+html body #root#root .page-card .default-blog-layout .archive-button{position:relative;width:100%;display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:4px;padding:4px 0!important;margin:0!important;min-height:0!important;height:auto!important;line-height:1.5!important;border:0!important;border-radius:0!important;background:none!important;color:var(--position-color)!important;font:400 14px Arial,Helvetica,sans-serif;text-align:left;white-space:nowrap}
+html body #root#root .page-card .default-blog-layout .archive-button span{font-size:14px!important;font-weight:inherit!important;opacity:1!important}
+html body #root#root .page-card .default-blog-layout .archive-button::before{content:'';position:absolute;left:-18px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;box-sizing:border-box;background:var(--card-bg);border:2px solid var(--border-color)}
+html body #root#root .page-card .default-blog-layout .archive-button.active{font-weight:600!important;color:var(--header-color)!important}
+html body #root#root .page-card .default-blog-layout .archive-button.active::before{background:var(--header-color);border-color:var(--header-color)}
+html body #root#root .page-card .default-blog-layout .post-count-badge{margin-left:auto!important;background:none!important;color:var(--position-color)!important;padding:0!important;min-width:0!important}
+html body #root#root .page-card .default-blog-layout .archive-total{margin-top:14px!important;padding:10px 0 0!important;border-top:1px dashed var(--border-color)!important;text-align:left!important;font-size:14px!important;background:none!important}
+@media(min-width:901px){
+html body #root#root .page-card .default-blog-layout .blog-container{gap:18px!important;margin-top:12px!important}
+html body #root#root .page-card .default-blog-layout .blog-sidebar{flex:0 0 138px!important;width:138px!important;max-width:138px!important;min-width:0!important;box-sizing:border-box!important;padding-left:8px!important}
+}
+/* Year Map and month filter: same width, same count column */
+@media(min-width:901px){
+html body #root#root .page-card .default-publications-layout .year-map-sidebar,html body #root#root .page-card .default-blog-layout .blog-sidebar{flex:0 0 180px!important;width:180px!important;max-width:180px!important;padding:0 0 0 8px!important;box-sizing:border-box!important}
+html body #root#root .page-card .default-publications-layout .publications-container,html body #root#root .page-card .default-blog-layout .blog-container{gap:24px!important}
+}
+html body #root#root .page-card .default-publications-layout .year-map-container,html body #root#root .page-card .default-blog-layout .archive-section{margin:0 0 0 8px!important;padding:4px 0 4px 12px!important}
+html body #root#root .page-card .default-publications-layout .year-map-title,html body #root#root .page-card .default-blog-layout .archive-title{font-size:13px!important;letter-spacing:.5px!important;white-space:nowrap}
+html body #root#root .page-card .default-publications-layout .year-button,html body #root#root .page-card .default-blog-layout .archive-button{display:flex!important;justify-content:space-between!important;gap:4px!important;padding:4px 0!important}
+html body #root#root .page-card .default-publications-layout .year-count,html body #root#root .page-card .default-blog-layout .post-count-badge{flex:0 0 24px!important;width:24px!important;margin:0 0 0 auto!important;padding:0!important;text-align:right!important;font-size:14px!important;font-variant-numeric:tabular-nums}
+html body #root#root .page-card .default-publications-layout .year-count span{display:none!important}
+html body #root#root .page-card .default-publications-layout .year-summary>div>span:last-child{flex:0 0 24px;text-align:right}
+html body #root#root .page-card .default-publications-layout .year-button,html body #root#root .page-card .default-blog-layout .archive-button{line-height:21px!important;height:29px!important;min-height:0!important;margin:0!important}
+html body #root#root .page-card .default-publications-layout .year-list{gap:2px!important}
+html body #root#root .page-card .default-publications-layout .year-map-container .year-map-title[class],html body #root#root .page-card .default-blog-layout .archive-section .archive-title[class]{line-height:20px!important;margin:0 0 12px!important;padding:0!important;border:0!important}
+html body #root#root .page-card .default-publications-layout .year-button::before{left:-18px!important;width:10px!important;height:10px!important;margin-top:-5px!important;box-sizing:border-box!important}
+/* Remove the extra gap under Advisors and similar lists */
+html body #root#root .page-card .content-container :is(.education-list,.experience-list,.skills-section){margin-bottom:0!important;padding-bottom:0!important}
+html body #root#root .page-card .content-container .education-list>div:last-child{margin-bottom:0!important}
+/* One line height and one gap for all text, every tab */
+html body #root#root#root .page-card .content-container :is(p,li,ul,ol,div,span,a,strong,b,em,td){line-height:1.5!important}
+html body #root#root#root .page-card .content-container :is(p,li,li>div,td,blockquote,.bio-text,.item-description,.contact-text){text-align:left!important;hyphens:none!important}
+html body #root#root#root .page-card .content-container li[class$="-item"]>*{margin:0!important;padding-top:0!important;padding-bottom:0!important}
+html body #root#root#root .page-card .content-container li[class$="-item"]>*:last-child{margin-bottom:0!important}
+html body #root#root#root .page-card .content-container li[class$="-item"] p{margin:0!important}
+html body #root#root#root .page-card .content-container .education-list>div{margin-bottom:0!important}
+html body #root#root#root .page-card .content-container div+div>:is(h3,h4):first-child{margin-top:12px!important}
+html body #root#root#root .page-card .content-container :is(h3,h4){margin-bottom:4px!important}
+html body #root#root#root .page-card .content-container h2+div h3:first-child,html body #root#root#root .page-card .content-container h2+div>div:first-child>h3:first-child{margin-top:0!important}
+</style>
+<style id="small-photo-and-toggle">
+/* Smaller profile photo */
+html body #root#root#root#root .page-card .content-container .profile-image-container{width:190px!important}
+@media(min-width:641px){
+html body #root#root#root#root .page-card .content-container .content-wrapper{grid-template-columns:210px minmax(0,1fr)!important}
+html body #root#root#root#root .page-card .content-container .content-wrapper>.profile-section{width:210px!important}
+}
+/* Theme toggle right after the last tab */
+@media(min-width:761px){
+html body #root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell{justify-content:center!important;gap:6px!important}
+html body #root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell .top-tabs{flex:0 1 auto!important;width:auto!important}
+html body #root#root#root#root#root .page-card .top-tabs-wrap .top-tab-theme{margin:0!important;align-self:center!important}
+}
+/* More room between the Skills groups */
+html body #root#root#root#root#root .page-card .content-container .skill-box + .skill-box{margin-top:18px!important}
+html body #root#root#root#root#root .page-card .content-container .skill-box h3{margin:0 0 6px!important}
+</style>
+<style id="two-column-gallery">
+/* Gallery: two photos per row on every screen */
+html body #root#root#root#root#root .page-card .content-container .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+html body #root#root#root#root#root .page-card .content-container .gallery-image-container{height:auto!important;min-height:0!important;aspect-ratio:4/3}
+html body #root#root#root#root#root .page-card .content-container .gallery-image{position:absolute;inset:0;min-width:0;min-height:0}
+</style>
+<style id="banner-layout">
+/* Full-width menu bar, navy name banner, white content panel */
+html,html:not(:has(body.dark-mode)){border-top:0!important;background:#e9ebee!important}
+html:has(body.dark-mode){border-top:0!important;background:#0d0d0f!important}
+html body,html body:not(.dark-mode),html body #root#root#root,html body #root#root#root :is(.app-layout,.main-content){background:transparent!important}
+html body #root#root#root#root#root .page-card{background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important}
+html body #root#root#root#root#root .page-card .top-tabs-wrap{background:#333a46!important;box-shadow:0 0 0 100vmax #333a46;clip-path:inset(0 -100vmax);border:0!important;padding-bottom:44px!important}
+html body #root#root#root#root#root .page-card .top-tabs-inner{max-width:900px!important;padding:0 20px!important;background:transparent!important}
+html body #root#root#root#root#root .page-card .top-tabs-wrap :is(button.brand,button.top-tab,button.top-tab span,.top-tab-theme,.mobile-menu-toggle){color:#fff!important}
+html body #root#root#root#root#root .page-card .top-tabs-wrap button.brand{font-size:32px!important;font-weight:700!important;line-height:1.2!important}
+html body #root#root#root#root#root .page-card .header-social{display:flex;gap:10px;align-items:center}
+html body #root#root#root#root#root .page-card .header-social a{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;border:1px solid #8ca3b8}
+html body #root#root#root#root#root .page-card .header-social a i{color:#fff!important;font-size:16px;text-decoration:none!important;border:0!important}
+html body #root#root#root#root#root .page-card .header-social a{text-decoration:none!important}
+html body #root#root#root#root#root .page-card .content-container.content-container{max-width:900px!important;margin:-30px auto 0!important;background:var(--bg-color,#fff)!important;position:relative;z-index:901;box-shadow:0 3px 18px rgba(0,0,0,.18);border-top:4px solid #8ca3b8}
+html body #root#root#root#root#root .page-card .bottom-footer{background:transparent!important;border:0!important}
+html body #root#root#root#root#root .page-card .bottom-footer-inner{background:transparent!important;max-width:900px!important}
+@media(min-width:761px){
+html body #root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-inner .top-tabs-shell{order:1;flex:1 1 100%!important;justify-content:center!important;background:#1f242d;box-shadow:0 0 0 100vmax #1f242d;clip-path:inset(0 -100vmax)}
+html body #root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell .top-tabs{gap:0!important}
+html body #root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell .top-tab{padding:13px 8px!important;text-decoration:none!important;text-transform:uppercase;font-size:12px!important;border-bottom:3px solid transparent!important}
+html body #root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell .top-tabs .top-tab span{font-size:12px!important}
+html body #root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell .top-tab:is(.active,:hover){background:#11141a!important;border-bottom-color:#8ca3b8!important}
+html body #root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-inner button.brand{order:2;margin:0 auto 0 0!important;padding:28px 0 12px!important}
+html body #root#root#root#root#root .page-card .header-social{order:3;margin-top:16px}
+}
+@media(max-width:760px){
+html body #root#root#root#root#root .page-card .top-tabs-wrap button.brand{font-size:21px!important;padding:14px 0!important}
+html body #root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell{order:3;background:#1f242d;border-radius:4px;padding:4px 10px!important}
+html body #root#root#root#root#root .page-card .header-social{order:4;width:100%;justify-content:center;padding-top:4px}
+html body #root#root#root#root#root .page-card .content-container.content-container{width:calc(100% - 16px)!important}
+}
+@media print{html{background:#fff!important}}
+</style>
+<style id="wider-left-centre">
+/* Slightly wider card, set left of centre on large screens */
+html body #root#root#root#root#root#root .page-card .main-content{max-width:none!important}
+@media(min-width:761px){html body #root#root#root#root#root#root .page-card :is(.content-container.content-container,.top-tabs-inner,.bottom-footer-inner){max-width:760px!important}}
+@media(min-width:1100px){html body #root#root#root#root#root#root .page-card :is(.content-container,.top-tabs-inner,.bottom-footer-inner){position:relative!important;left:0!important}}
+</style>
+<style>
+html body #root#root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-inner .top-tabs-shell {justify-content:flex-start!important;margin-inline:0!important;padding-left:0!important;}
+html body #root#root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell .top-tabs {justify-content:flex-start!important;margin-inline:0!important;}
+html body .page-card .top-tabs-wrap .tab-loader {z-index:100;bottom:0;height:3px;background:#2b8be6;}
+@media(prefers-reduced-motion:reduce){html body .page-card .top-tabs-wrap .tab-loader{display:block;transform:none;}}
+</style>
+<style id="align-navigation-card-edge">
+@media(min-width:761px){
+html body #root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-inner{box-sizing:border-box!important;width:100%!important;max-width:760px!important;margin-inline:auto!important;justify-content:flex-start!important;}
+html body #root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-inner .top-tabs-shell{flex:0 0 100%!important;width:100%!important;max-width:100%!important;margin:0!important;padding-inline:0!important;justify-content:flex-start!important;box-sizing:border-box!important;}
+html body #root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell .top-tabs{flex:0 1 auto!important;margin:0!important;padding:0!important;justify-content:flex-start!important;}
+html body #root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell .top-tab:first-of-type{padding-left:0!important;margin-left:0!important;}
+}
+</style>
+<style id="reduced-logo-font">
+html body #root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-inner button.brand {font-size:26px!important;}
+@media(max-width:760px){html body #root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-inner button.brand {font-size:17px!important;}}
+</style>
+<style>
+body .page-card .profile-social-icons { display:flex; flex-wrap:nowrap !important; gap:0 !important; justify-content:space-between !important; width:100%; }
+body .page-card .profile-social-icons .profile-social-icon { flex:1 1 0; min-width:0; width:auto !important; height:28px; font-size:15.75px !important; }
+</style>
+<style id="responsive-device-fit">
+@media screen {
+html body #root#root#root#root#root#root#root#root#root#root .page-card :is(.content-container.content-container,.top-tabs-inner,.bottom-footer-inner){box-sizing:border-box!important;width:calc(100% - 32px)!important;max-width:760px!important;margin-inline:auto!important;min-width:0!important;}
+html body #root .page-card :is(.bio-section,.publications-content,.blog-content,.section,.content-wrapper){min-width:0;max-width:100%;overflow-wrap:anywhere;}
+html body #root .page-card :is(img,video,iframe){max-width:100%;}
+html body #root .page-card :is(.bottom-footer-inner,.bottom-footer-right,.gallery-controls,.gallery-filters){flex-wrap:wrap;}
+html body #root .page-card pre{max-width:100%;overflow-x:auto;}
+}
+@media screen and (max-width:900px){
+html body{padding-inline:0!important;}
+html body #root#root#root#root#root#root#root#root#root#root .page-card{width:100%!important;max-width:100%!important;zoom:1!important;}
+html body #root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-inner{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;padding:10px 0!important;gap:8px!important;}
+html body #root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-inner button.brand{order:0!important;flex:1 1 0!important;min-width:0!important;white-space:normal!important;text-align:left!important;font-size:clamp(17px,3vw,23px)!important;padding:8px 0!important;margin:0!important;}
+html body #root#root#root#root#root#root#root#root#root#root .page-card .mobile-menu-toggle{display:inline-flex!important;align-items:center;justify-content:center;order:1!important;flex:0 0 44px!important;width:44px!important;height:44px!important;background:transparent;border:0;font-size:24px;}
+html body #root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-inner .top-tabs-shell{display:none!important;order:2!important;box-shadow:none!important;clip-path:none!important;}
+html body #root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-inner .top-tabs-shell.mobile-menu-open{display:flex!important;flex:0 0 100%!important;flex-direction:column!important;align-items:stretch!important;padding:8px!important;}
+html body #root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-shell .top-tabs{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;}
+html body #root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-shell .top-tab{width:100%!important;justify-content:flex-start!important;text-align:left!important;min-height:44px!important;padding:10px!important;}
+html body #root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-shell .top-tabs-indicator{display:none!important;}
+html body #root#root#root#root#root#root#root#root#root#root .page-card .header-social{order:3!important;width:100%!important;justify-content:center!important;flex-wrap:wrap!important;margin:0!important;}
+html body #root#root#root#root#root#root#root#root#root#root .page-card .content-container{--site-text-size:16px!important;padding:24px clamp(14px,3vw,24px)!important;}
+html body #root#root#root#root#root#root#root#root#root#root .page-card .content-container :is(.bio-text,p,li){font-size:16px!important;}
+}
+@media screen and (max-width:640px){
+html body #root#root#root#root#root#root#root#root#root#root .page-card .content-wrapper{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;gap:16px!important;}
+html body #root#root#root#root#root#root#root#root#root#root .page-card .content-wrapper > :is(.profile-section,.bio-section,.centered-cv-details){grid-column:1!important;grid-row:auto!important;float:none!important;width:100%!important;margin:0!important;min-width:0!important;}
+html body #root#root#root#root#root#root#root#root#root#root .page-card .profile-social-icons{max-width:280px;margin-inline:auto;}
+html body #root#root#root#root#root#root#root#root#root#root .page-card :is(.publications-container,.blog-container){display:flex!important;flex-direction:column!important;gap:16px!important;}
+html body #root#root#root#root#root#root#root#root#root#root .page-card :is(.year-map-sidebar,.blog-sidebar,.publications-content,.blog-content){width:100%!important;max-width:100%!important;min-width:0!important;flex:0 1 auto!important;}
+}
+</style>
+<style id="news-tab-styles">
+.news-section {min-width:0; width:100%;}
+.news-layout {display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;margin-top:30px;align-items:start;}
+.news-year-sidebar {min-width:0;padding-left:8px;}
+.news-year-sidebar .year-map-container {margin:0 0 0 8px;padding:4px 0 4px 12px;}
+.news-year-sidebar .year-map-title {font-size:13px!important;letter-spacing:.5px;margin:0 0 12px;}
+.news-year-sidebar .news-year {margin:0;position:relative;font-weight:600;}
+.news-year-sidebar .news-year::before {content:"";position:absolute;left:-18px;top:50%;transform:translateY(-50%);width:10px;height:10px;border-radius:50%;background:var(--text-color);}
+.news-layout .news-entry {min-width:0;margin:0;}
+@media(max-width:768px){.news-layout{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:18px;}.news-year-sidebar{padding:0;}.news-year-sidebar .year-map-container{border:0;margin:0;padding:0;}.news-year-sidebar .news-year::before{display:none;}}
+
+
+
+
+
+
+
+
+
+
+</style>
+<style id="hamburger-right-alignment">
+@media screen and (max-width:900px){
+html body #root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-inner .top-tabs-shell.mobile-menu-open{flex:0 0 100%!important;width:100%!important;align-items:flex-end!important;justify-content:flex-end!important;}
+html body #root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell.mobile-menu-open .top-tabs{width:min(100%,240px)!important;align-items:flex-end!important;margin-left:auto!important;margin-right:0!important;}
+html body #root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell.mobile-menu-open .top-tab{width:100%!important;justify-content:flex-end!important;text-align:right!important;padding:10px!important;}
+html body #root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell.mobile-menu-open .top-tabs-tools{align-self:flex-end!important;}
+}
+</style>
+<style id="desktop-default-tab-spacing">
+@media screen and (min-width:901px) {
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-inner {padding-inline:0!important;}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-inner .top-tabs-shell {flex:0 0 100%!important;width:max-content!important;min-width:100%!important;max-width:none!important;flex-wrap:nowrap!important;justify-content:flex-start!important;}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell .top-tabs {flex:0 0 auto!important;width:max-content!important;min-width:max-content!important;flex-wrap:nowrap!important;overflow:visible!important;justify-content:flex-start!important;}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell .top-tabs .top-tab {flex:0 0 auto!important;white-space:nowrap!important;padding:13px 8px!important;}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell .top-tabs .top-tab:first-of-type {padding-left:0!important;}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell .top-tabs-tools {flex:0 0 auto!important;}
+}
+</style>
 </head>
 <body>
     <div id="root"></div>
@@ -2427,7 +2679,7 @@ html body #root#root#root .page-card .top-tabs-wrap .top-tabs-inner > button.bra
         };
 
         const AcademicPortfolio = () => {
-            const VALID_TABS = ['about', 'publications', 'shiny', 'blog', 'teaching', 'gallery', 'ahsbq', 'connect'];
+            const VALID_TABS = ['about', 'publications', 'shiny', 'blog', 'news', 'teaching', 'gallery', 'connect'];
             const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
             const [activeSection, setActiveSection] = useState(() => {
                 try {
@@ -2515,23 +2767,38 @@ html body #root#root#root .page-card .top-tabs-wrap .top-tabs-inner > button.bra
                 }
             };
 
-            // Short loading animation on every tab change
-            const lastSection = React.useRef(activeSection);
+            // Show the loading indicator on every navigation click.
+            const [tabLoadCount, setTabLoadCount] = useState(0);
             React.useLayoutEffect(() => {
-                if (lastSection.current === activeSection) return;
-                lastSection.current = activeSection;
+                if (!tabLoadCount) return;
                 const content = document.querySelector('.content-container');
+                const header = document.querySelector('.top-tabs-wrap');
+                if (!header) return;
                 const loader = document.createElement('div');
                 loader.className = 'tab-loader';
-                loader.setAttribute('aria-hidden', 'true');
-                document.querySelector('.top-tabs-wrap').appendChild(loader);
-                content.classList.add('tab-loading');
-                const done = () => { loader.remove(); content.classList.remove('tab-loading'); };
+                loader.setAttribute('role', 'progressbar');
+                loader.setAttribute('aria-label', 'Loading page');
+                header.appendChild(loader);
+                if (content) content.classList.add('tab-loading');
+                const done = () => { loader.remove(); if (content) content.classList.remove('tab-loading'); };
                 const timer = setTimeout(done, 1350);
                 return () => { clearTimeout(timer); done(); };
-            }, [activeSection]);
+            }, [tabLoadCount]);
 
             const handleSectionChange = (section) => {
+                if (section === 'figshare') {
+                    setMobileMenuOpen(false);
+                    setIsMobileSidebarOpen(false);
+                    window.open('https://figshare.com/authors/Mudasir_Mohammed_Ibrahim/24447482', '_blank', 'noopener,noreferrer');
+                    return;
+                }
+                if (section === 'cv') {
+                    setMobileMenuOpen(false);
+                    setIsMobileSidebarOpen(false);
+                    window.open('https://1drv.ms/f/c/3ce355b70d76f4f7/EvOg3kpoGi1JlFokbzBzEIgBDYXASGIRoLVHrXceFZDrJg?e=tF8arF', '_blank', 'noopener,noreferrer');
+                    return;
+                }
+                setTabLoadCount(n => n + 1);
                 setMobileMenuOpen(false);
                 setActiveSection(section);
                 setIsMobileSidebarOpen(false);
@@ -2676,9 +2943,6 @@ html body #root#root#root .page-card .top-tabs-wrap .top-tabs-inner > button.bra
                                                 style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', top: 0, left: 0, zIndex: 1, opacity: 1, transition: 'opacity 0.3s ease' }} />
                                         </div>
                                     </div>
-                                    <div className="profile-name" style={{ fontSize: '1.4rem', fontWeight: '700', color: 'var(--header-color)', marginBottom: '5px', fontFamily: "Arial, Helvetica, sans-serif" }}>
-                                        Mudasir Mohammed Ibrahim
-                                    </div>
                                     <div style={{ fontSize: '0.875rem', color: 'var(--position-color)', fontWeight: 400, fontStyle: 'italic', fontFamily: "Arial, Helvetica, sans-serif", marginBottom: '10px' }}>
                                         Other name: Mohammed Mudasir Ibrahim
                                     </div>
@@ -2728,14 +2992,13 @@ html body #root#root#root .page-card .top-tabs-wrap .top-tabs-inner > button.bra
                         </div>
                         <div className="bio-section">
                         <div className="bio-text">
-                        <p>I am Mudasir Mohammed Ibrahim, a Registered General Nurse and health researcher working on the Internal Medicine ward (M3) at <a href="https://tth.gov.gh" target="_blank" rel="noopener noreferrer">Tamale Teaching Hospital (TTH)</a>. I am also pursuing a Master of Philosophy (MPhil) in Nursing at the <a href="https://uds.edu.gh/" target="_blank" rel="noopener noreferrer">University for Development Studies (UDS)</a>.</p>
-                        <p>My clinical experience spans the care of patients with acute and chronic medical conditions, including cardiovascular, respiratory, renal, hepatic and endocrine disorders. My clinical practice informs my research interests in patient outcomes, quality of care and evidence-based nursing.</p>
-                        <p>My research interests include applied biostatistics, chronic disease epidemiology, nursing education and public health, with expertise in quantitative, qualitative and mixed-methods research and psychometric validation of research instruments.</p>
-                        <p>My research experience includes study design, statistical analysis, interpretation of findings and scientific writing. I have authored and co-authored peer-reviewed publications and serve as a reviewer for international scientific journals. I also contribute to nursing research education and support the application of appropriate research methods and statistical techniques.</p>
+                        <p>I am Mudasir Mohammed Ibrahim, a Registered General Nurse and health researcher working on the Internal Medicine ward (M3) at <a href="https://tth.gov.gh" target="_blank" rel="noopener noreferrer">Tamale Teaching Hospital (TTH)</a>. I am currently pursuing a Master of Philosophy (MPhil) in Nursing at the <a href="https://uds.edu.gh/" target="_blank" rel="noopener noreferrer">University for Development Studies (UDS)</a>.</p>
+                        <p>My clinical experience encompasses the management of acute and chronic medical conditions. My research interests include applied biostatistics, chronic disease epidemiology, nursing education and public health.</p>
+                        <p>I have expertise in quantitative, qualitative and mixed-methods research, statistical analysis and psychometric validation. I have authored and co-authored peer-reviewed publications, serve as a reviewer for international scientific journals and contribute to nursing research education.</p>
                         <p>I led the adaptation and validation of the <a href="https://www.researchgate.net/publication/399881302_Validity_and_Reliability_Study_of_a_Scale_to_Measure_Academic_Help-seeking_Behaviors_Among_Nursing_Students_in_Ghana" target="_blank" rel="noopener noreferrer">Academic Help-Seeking Behavior Questionnaire for Nursing Students (AHSBQ-NS)</a> from the original scales developed by <a href="https://doi.org/10.1177/0013164403258447" target="_blank" rel="noopener noreferrer">Pajares et al. (2004)</a>.</p>
-                        <p>I also developed <a href="https://shinyhealthtools.github.io/medmodr/" target="_blank" rel="noopener noreferrer">MedModr</a>, an open-source statistical tool for mediation, moderation and conditional process analysis, published in <a href="https://doi.org/10.1016/j.softx.2026.102895" target="_blank" rel="noopener noreferrer">SoftwareX</a> (Elsevier). Other tools I have developed are available in the Software section.</p>
-                        <p>My long-term professional goal is to contribute to nursing scholarship, strengthen research capacity and generate evidence that informs clinical practice, education and health policy, particularly in underserved communities.</p>
-                        <p>I welcome research collaborations, professional opportunities and other enquiries.</p>
+                        <p>I also developed <a href="https://shinyhealthtools.github.io/medmodr/" target="_blank" rel="noopener noreferrer">MedModr</a>, an open-source statistical tool for mediation, moderation and conditional process analysis, published in <a href="https://doi.org/10.1016/j.softx.2026.102895" target="_blank" rel="noopener noreferrer">SoftwareX</a> (Elsevier). Other tools are available in the <a href="#shiny" onClick={(e) => { e.preventDefault(); handleSectionChange('shiny'); }}>Software</a> section.</p>
+                        <p>My professional goal is to advance nursing scholarship, strengthen research capacity and generate evidence to inform clinical practice, education and health policy, particularly in underserved communities.</p>
+                        <p>I welcome research collaborations, professional opportunities and enquiries.</p>
 </div>
 <div className="centered-cv-details">
                           <h2 className="section-title">Employment History</h2>
@@ -2839,7 +3102,7 @@ html body #root#root#root .page-card .top-tabs-wrap .top-tabs-inner > button.bra
     <div style={{ fontSize: '0.875rem', color: 'var(--text-color)', marginBottom: '10px' }}>Iddrisu Mohammed Sisala [<a href="https://www.researchgate.net/profile/Iddrisu-Sisala" style={{ color: 'var(--nav-hover)', textDecoration: 'none' }}>webpage</a>]</div>
 </div>
 
-<h3 style={{ fontSize: '1.2688rem', fontWeight: '600', color: 'var(--header-color)', margin: '20px 0 15px', borderBottom: '2px solid var(--border-color)', paddingBottom: '8px' }}>Current Mentees (Research and Biostatistics)</h3>
+<h2 className="section-title">Current Mentees (Research and Biostatistics)</h2>
 <div className="education-list" style={{ lineHeight: '1.3', fontSize: '0.875rem' }}>
     <div style={{ fontSize: '0.875rem', color: 'var(--text-color)', marginBottom: '10px' }}>Edna Die [<a href="https://www.researchgate.net/profile/Edna-Die" aria-label="View Edna Die's profile" style={{ color: 'var(--nav-hover)', textDecoration: 'none' }}>webpage</a>]</div>
     <div style={{ fontSize: '0.875rem', color: 'var(--text-color)', marginBottom: '10px' }}>Abdul-Malik Seidu [<a href="https://www.researchgate.net/profile/Abdul-Malik-Seidu-2" aria-label="View Abdul-Malik Seidu's profile" style={{ color: 'var(--nav-hover)', textDecoration: 'none' }}>webpage</a>]</div>
@@ -3243,6 +3506,19 @@ html body #root#root#root .page-card .top-tabs-wrap .top-tabs-inner > button.bra
                 );
             };
 
+            const renderNews = () => (
+                <div className="section news-section">
+                    <h2 className="section-title">News</h2>
+                    <div className="news-layout">
+                    <aside className="news-year-sidebar"><div className="year-map-container"><h4 className="year-map-title">Year Map</h4><div className="news-year">2026</div></div></aside>
+                    <div className="news-entry">
+                        <p><a href="https://plumx.elsevier.com/artifact/4JLp0eGiMokTsEsn-LZqMsiqGPFT_CE7pT5Xun4XR8o/news?doi=10.1016%2Fj.softx.2026.102895&amp;theme=plum-sciencedirect-theme&amp;hideUsage=true" target="_blank" rel="noopener noreferrer">Tamale Teaching Hospital Researcher Describes New Findings in Computer Software (MedModr) <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></p>
+                        <div className="news-meta">Computer News Today · <time dateTime="2026-09-07">7 September 2026</time></div>
+                    </div>
+                    </div>
+                </div>
+            );
+
             // ====== TEACHING COMPONENT ======
             const renderTeaching = () => (
                 <div className="section">
@@ -3268,45 +3544,8 @@ html body #root#root#root .page-card .top-tabs-wrap .top-tabs-inner > button.bra
             // ====== CONNECT COMPONENT (NEW TAB) ======
             const renderConnect = () => (
                 <div className="section connect-section" id="connect-page">
-                    <div className="connect-intro">
-                        <h2>Connect With Me</h2>
-                        <p>You can contact me about research collaboration, speaking, mentoring or other enquiries.</p>
-                    </div>
-
-                    {/* Contact & Quick Links Cards */}
-                    <div className="connect-grid">
-                        <a href="#" onClick={(e) => {
-                            e.preventDefault();
-                            setShowContactForm(true);
-                            setActiveSection('about');
-                            setTimeout(() => {
-                                const formElement = document.getElementById('contact-form');
-                                if (formElement) formElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                            }, 100);
-                        }} className="connect-card">
-                            <div className="connect-card-icon"><i className="fas fa-envelope"></i></div>
-                            <h3>Contact Form</h3>
-                            <p>Send me a direct message through the website contact form.</p>
-                            <span className="connect-arrow">Open Form <i className="fas fa-arrow-right"></i></span>
-                        </a>
-
-                        <a href="https://1drv.ms/f/c/3ce355b70d76f4f7/EvOg3kpoGi1JlFokbzBzEIgBDYXASGIRoLVHrXceFZDrJg?e=tF8arF" target="_self" className="connect-card">
-                            <div className="connect-card-icon"><i className="fas fa-file-download"></i></div>
-                            <h3>Download CV</h3>
-                            <p>Get a copy of my current curriculum vitae in PDF format.</p>
-                            <span className="connect-arrow">Download <i className="fas fa-arrow-right"></i></span>
-                        </a>
-
-                        <a href="#" onClick={(e) => { e.preventDefault(); handleSectionChange('ahsbq'); }} className="connect-card">
-                            <div className="connect-card-icon"><i className="fas fa-pen"></i></div>
-                            <h3>Help-Seeking Assessment</h3>
-                            <p>Take the AHSBQ-NS assessment for nursing students.</p>
-                            <span className="connect-arrow">Take Assessment <i className="fas fa-arrow-right"></i></span>
-                        </a>
-                    </div>
-
                     {/* Social Platforms */}
-                    <h2 className="section-title" style={{ marginTop: '20px' }}>Academic & Social Profiles</h2>
+                    <h2 className="section-title" style={{ marginTop: '0px' }}>Academic & Social Profiles</h2>
                     <div className="connect-social-grid">
                         <a href="https://www.researchgate.net/profile/Mudasir-Ibrahim" target="_blank" rel="noopener noreferrer" className="connect-social-item" data-platform="researchgate">
                             <i className="fab fa-researchgate"></i> ResearchGate
@@ -3351,16 +3590,6 @@ html body #root#root#root .page-card .top-tabs-wrap .top-tabs-inner > button.bra
                         </a>
                     </div>
 
-                    {/* Location */}
-                    <div style={{ marginTop: '40px', textAlign: 'center' }}>
-                        <a href="https://www.google.com/maps/place/Tamale,+Northern+Region,+Ghana" target="_blank" rel="noopener noreferrer" 
-                           style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', color: 'var(--text-color)', padding: '9px 20px', borderRadius: '30px', textDecoration: 'none', fontWeight: '600', fontSize: '0.875rem', transition: 'all 0.3s ease' }}
-                           onMouseOver={(e) => { e.currentTarget.style.borderColor = 'var(--nav-hover)'; e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 6px 18px rgba(0,0,0,0.1)'; }}
-                           onMouseOut={(e) => { e.currentTarget.style.borderColor = 'var(--border-color)'; e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}>
-                            <i className="fas fa-map-marker-alt" style={{ color: 'var(--nav-hover)' }}></i>
-                            Tamale, Northern Region, Ghana
-                        </a>
-                    </div>
                 </div>
             );
 
@@ -3785,9 +4014,11 @@ html body #root#root#root .page-card .top-tabs-wrap .top-tabs-inner > button.bra
                 { id: 'publications', icon: 'fa-book', label: 'Publications' },
                 { id: 'shiny', icon: 'fa-laptop-code', label: 'Software' },
                 { id: 'blog', icon: 'fa-pen-nib', label: 'Blog' },
+                { id: 'news', icon: 'fa-newspaper', label: 'News' },
                 { id: 'teaching', icon: 'fa-chalkboard-teacher', label: 'Teaching' },
                 { id: 'gallery', icon: 'fa-images', label: 'Gallery' },
-                { id: 'ahsbq', icon: 'fa-clipboard-list', label: 'AHSBQ-NS' },
+                { id: 'cv', icon: 'fa-file-alt', label: 'CV' },
+                { id: 'figshare', icon: 'fa-database', label: 'Figshare' },
                 { id: 'connect', icon: 'fa-share-alt', label: 'Connect' }
             ];
             const mobileSocialLinks = [
@@ -3883,18 +4114,19 @@ html body #root#root#root .page-card .top-tabs-wrap .top-tabs-inner > button.bra
                                     </button>
                                     </div>
                             </div>
-                            </div>
+                            <div className="header-social"><a href="https://www.facebook.com/mudassiribrahim81" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><i className="fab fa-facebook-f"></i></a><a href="https://x.com/WhizMuda" target="_blank" rel="noopener noreferrer" aria-label="Twitter (X)" title="Twitter (X)"><i className="fab fa-twitter"></i></a><a href="https://www.youtube.com/@mudasirmohammedibrahim1026" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><i className="fab fa-youtube"></i></a><a href="https://www.instagram.com/mudassiribrahim81" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i className="fab fa-instagram"></i></a><a href="https://linkedin.com/in/mudasir-mohammed-ibrahim-16b5141b0" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i className="fab fa-linkedin-in"></i></a></div>
+</div>
                         </header>
 
-                        <div className={`content-container${activeSection === 'publications' ? ' default-publications-layout' : activeSection === 'blog' ? ' default-blog-layout' : ''}`} style={{ zoom: (fontScale / 100) * 0.95 }}>
+                        <div className={`content-container${(activeSection === 'publications' || activeSection === 'news') ? ' default-publications-layout' : activeSection === 'blog' ? ' default-blog-layout' : ''}`} style={{ zoom: (fontScale / 100) * 0.95 }}>
                             <div className="position"></div>
                             {activeSection === 'about' && renderAbout()}
                             {activeSection === 'publications' && <PublicationsComponent />}
                             {activeSection === 'shiny' && <ShinyAppsComponent />}
                             {activeSection === 'blog' && renderBlog()}
+                            {activeSection === 'news' && renderNews()}
                             {activeSection === 'teaching' && renderTeaching()}
                             {activeSection === 'gallery' && <GalleryComponent />}
-                            {activeSection === 'ahsbq' && <AHSBQComponent />}
                             {activeSection === 'connect' && renderConnect()}
                         </div>
 
@@ -3922,7 +4154,7 @@ html body #root#root#root .page-card .top-tabs-wrap .top-tabs-inner > button.bra
                                         });
                                         printWindow.document.write(`<!DOCTYPE html><html><head><title>Mudasir Mohammed Ibrahim - Official Website</title><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">${stylesHTML}<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><style>
                                             * { margin: 0; padding: 0; box-sizing: border-box; }
-                                            body::before { display: none !important; } body { display: block !important; min-height: 0 !important; font-family: Arial, Helvetica, sans-serif; padding: 40px; max-width: 1000px; margin: 0 auto; background-color: ${isDarkMode ? '#121212' : '#ffffff'} !important; color: ${isDarkMode ? '#f0f0f0' : '#000000'} !important; line-height: 1.6; }
+                                            body::before { display: none !important; } body { display: block !important; min-height: 0 !important; font-family: Arial, Helvetica, sans-serif; padding: 40px; max-width: 700px; margin: 0 auto; background-color: ${isDarkMode ? '#121212' : '#ffffff'} !important; color: ${isDarkMode ? '#f0f0f0' : '#000000'} !important; line-height: 1.6; }
                                             .top-tabs-wrap, .bottom-footer, .gallery-controls, .gallery-overlay, .modal-nav, .modal-close, .blog-sidebar, .year-map-sidebar, .blog-load-more, .gallery-pagination, .filter-btn, .search-suggestions, button:not(.keep-in-print) { display: none !important; }
                                             .print-profile-section { text-align: center; margin-bottom: 50px; padding-bottom: 30px; border-bottom: 2px solid ${isDarkMode ? '#444' : '#ddd'}; page-break-after: avoid; break-inside: avoid; }
                                             .print-profile-image-container { position: relative; width: 200px; height: 240px; margin: 0 auto 20px; border-radius: 8px; overflow: hidden; border: 4px solid ${isDarkMode ? '#555' : '#ddd'}; background-color: ${isDarkMode ? '#2a2a2a' : '#f5f5f5'}; }
@@ -3944,7 +4176,13 @@ html body #root#root#root .page-card .top-tabs-wrap .top-tabs-inner > button.bra
                                             .print-website-note { text-align: center; margin-top: 40px; padding: 20px; border-top: 1px solid ${isDarkMode ? '#444' : '#ddd'}; font-size: 1rem; background-color: ${isDarkMode ? '#1e1e1e' : '#f8f9fa'}; border-radius: 8px; }
                                             .print-website-note a { color: #3498db; text-decoration: underline; }
                                             @media print { a[href]:after { display: none !important; content: none !important; } body { padding: 20px; } .print-profile-section { page-break-after: avoid; } }
-                                        </style></head><body class="${isDarkMode ? 'dark-mode' : ''}">`);
+                                        </style><style id="center-card-left-tabs">
+@media(min-width:761px){
+html body #root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-inner .top-tabs-shell{justify-content:flex-start!important;}
+html body #root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tabs-shell .top-tabs{justify-content:flex-start!important;margin-left:0!important;}
+}
+</style>
+</head><body class="${isDarkMode ? 'dark-mode' : ''}">`);
                                         if (currentSection !== 'about') {
                                             printWindow.document.write(`<div class="print-profile-section"><div class="print-profile-image-container"><img src="https://raw.githubusercontent.com/mudasiribrahim/gh/main/my%20picture.jpg" alt="Mudasir Mohammed Ibrahim" class="print-profile-image" /></div><div class="print-profile-name">Mudasir Mohammed Ibrahim</div><div class="print-profile-altname">Other name: Mohammed Mudasir Ibrahim</div><div class="print-contact-info"><div class="print-contact-item"><i class="fas fa-building print-contact-icon"></i><span>Department of Internal Medicine (M3), Tamale Teaching Hospital</span></div><div class="print-contact-item"><i class="fas fa-map-marker-alt print-contact-icon"></i><span>Tamale, Northern Region, Ghana</span></div></div><div class="print-social-icons"><a href="https://orcid.org/0000-0002-9049-8222" target="_blank" class="print-social-icon" title="ORCID"><i class="fab fa-orcid"></i></a><a href="https://scholar.google.com/citations?user=xEFzAvgAAAAJ&hl=en" target="_blank" class="print-social-icon" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a><a href="https://www.webofscience.com/wos/author/record/HPC-2085-2023" target="_blank" class="print-social-icon" title="Web of Science"><i class="fas fa-book-open"></i></a><a href="https://github.com/shinyhealthtools" target="_blank" class="print-social-icon" title="GitHub"><i className="fab fa-github"></i></a><a href="https://linkedin.com/in/mudasir-mohammed-ibrahim-16b5141b0" target="_blank" class="print-social-icon" title="LinkedIn"><i class="fab fa-linkedin"></i></a></div></div>`);
                                         }
