@@ -4084,6 +4084,28 @@ body.dark-mode .theme-choice-pill .theme-choice-button.selected {background:#3b5
                 return () => { clearTimeout(t); window.removeEventListener('resize', updateIndicator); if (ro) ro.disconnect(); };
             }, [activeSection, fontScale]);
 
+            // ====== SEARCH ======
+            // Add a new tab's view here and it is shown AND searched.
+            const sectionView = (id) => {
+                if (id === 'about') return renderAbout();
+                if (id === 'publications') return <PublicationsComponent />;
+                if (id === 'shiny') return <ShinyAppsComponent />;
+                if (id === 'blog') return renderBlog();
+                if (id === 'news') return renderNews();
+                if (id === 'teaching') return renderTeaching();
+                if (id === 'gallery') return <GalleryComponent />;
+                if (id === 'connect') return renderConnect();
+                return null;
+            };
+            window.__siteContent = {
+                build: () => window.__buildSearchIndex(mobileNavItems, sectionView, blogPosts),
+                show: (r) => {
+                    if (r.external) { handleSectionChange(r.section); return; }
+                    if (r.section === 'blog') { setSelectedMonth(null); setFilteredPosts([]); setVisiblePosts(100000); }
+                    handleSectionChange(r.section);
+                }
+            };
+
             // ====== MAIN RENDER ======
             return (
                 <div className="page-card">
@@ -4120,6 +4142,10 @@ body.dark-mode .theme-choice-pill .theme-choice-button.selected {background:#3b5
                                             <span>{item.label}</span>
                                         </button>
                                     ))}
+                                    <button type="button" className="top-tab top-tab-search" onClick={() => window.openSiteSearch()} aria-label="Search" title="Search (Ctrl+K)">
+                                        <i className="fas fa-search"></i>
+                                        <span>Search</span>
+                                    </button>
                                 </nav>
                                     <div className="top-tabs-tools">
                                     <span className="top-tabs-divider" aria-hidden="true"></span>
@@ -4138,14 +4164,7 @@ body.dark-mode .theme-choice-pill .theme-choice-button.selected {background:#3b5
 
                         <div className={`content-container${(activeSection === 'publications' || activeSection === 'news') ? ' default-publications-layout' : activeSection === 'blog' ? ' default-blog-layout' : ''}`} style={{ zoom: (fontScale / 100) * 0.95 }}>
                             <div className="position"></div>
-                            {activeSection === 'about' && renderAbout()}
-                            {activeSection === 'publications' && <PublicationsComponent />}
-                            {activeSection === 'shiny' && <ShinyAppsComponent />}
-                            {activeSection === 'blog' && renderBlog()}
-                            {activeSection === 'news' && renderNews()}
-                            {activeSection === 'teaching' && renderTeaching()}
-                            {activeSection === 'gallery' && <GalleryComponent />}
-                            {activeSection === 'connect' && renderConnect()}
+                            {sectionView(activeSection)}
                         </div>
 
                     </div>
@@ -4313,5 +4332,242 @@ a *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(
 .top-tab span:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){text-decoration:none!important}
 .content-container a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),.content-container a:hover:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),.modal a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){border-bottom:0!important}
 </style>
+<style id="name-in-pinned-header">
+@media screen {
+@media (min-width:901px){
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck .top-tabs-inner button.brand{display:flex!important;align-items:center;position:fixed!important;top:0;left:16px;height:var(--nav-space)!important;margin:0!important;padding:0 0 0 16px!important;box-sizing:border-box;z-index:1001;width:auto!important;font-size:17px!important;white-space:nowrap}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck .top-tabs-inner button.brand *{font-size:inherit!important;margin-block:0!important;white-space:inherit!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck .top-tabs-inner .top-tabs-shell{padding-left:max(240px,calc((100% - 760px)/2))!important;padding-right:8px!important}
+}
+/* narrower desktop windows: smaller name and tighter tabs, still on one line */
+@media (min-width:901px) and (max-width:1150px){
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck .top-tabs-inner button.brand{left:0;padding-left:8px!important;font-size:12px!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck .top-tabs-inner .top-tabs-shell{padding-left:172px!important;padding-right:4px!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck .top-tabs-shell .top-tab{padding-left:3px!important;padding-right:3px!important;font-size:10px!important;letter-spacing:0!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck .top-tabs-shell :is(nav,.top-tabs){gap:0!important}
+}
+@media (max-width:900px){
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck .top-tabs-inner{justify-content:space-between!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck .top-tabs-inner button.brand{display:block!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck .top-tabs-inner:has(.mobile-menu-open){align-content:flex-start;align-items:flex-start!important}
+}
+}
+</style>
+<style id="site-search-style">
+/* search button: icon only in the desktop bar, icon and word in the phone menu */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs .top-tab.top-tab-search i{display:inline-block!important;font-size:15px!important}
+@media (min-width:901px){html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs .top-tab.top-tab-search span{display:none!important}}
+@media (max-width:900px){html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs .top-tab.top-tab-search i{margin-right:8px}}
+.ss-overlay{position:fixed;inset:0;z-index:5000;background:rgba(10,14,20,.6);display:flex;justify-content:center;align-items:flex-start;padding:8vh 14px 14px}
+.ss-overlay[hidden]{display:none}
+.ss-panel{width:100%;max-width:640px;max-height:80vh;max-height:80dvh;display:flex;flex-direction:column;background:#fff;color:#111;border-radius:10px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);font-family:'Open Sans',Arial,sans-serif;text-align:left}
+.ss-top{display:flex;gap:8px;padding:12px;border-bottom:1px solid #ddd}
+.ss-input{flex:1;min-width:0;font:16px 'Open Sans',Arial,sans-serif;padding:10px 12px;border:1px solid #bbb;border-radius:6px;background:#fff;color:#111}
+.ss-close{border:0;background:none;color:inherit;font-size:18px;cursor:pointer;padding:0 10px}
+.ss-info{padding:8px 16px;font-size:13px;color:#667}
+.ss-list{overflow-y:auto}
+.ss-item{display:block;width:100%;text-align:left;border:0;border-top:1px solid #eee;background:none;color:inherit;padding:10px 16px;cursor:pointer;font:14px/1.5 'Open Sans',Arial,sans-serif}
+.ss-item:hover,.ss-item:focus{background:#eef4fb;outline:none}
+.ss-section{display:block;font-size:12px;font-weight:700;color:#0b4aa8}
+.ss-text{overflow-wrap:anywhere}
+.ss-item mark{background:#ffe45c;color:#111}
+.ss-more{text-align:center;font-weight:700}
+.ss-ring,.ss-hit{position:absolute;pointer-events:none;z-index:990;border-radius:4px}
+.ss-ring{border:3px solid #f59e0b}
+.ss-hit{background:rgba(255,213,0,.4)}
+body.dark-mode .ss-panel,body.dark-mode .ss-input{background:#1f242d;color:#eee;border-color:#3a414d}
+body.dark-mode .ss-top,body.dark-mode .ss-item{border-color:#333a46}
+body.dark-mode .ss-item:hover,body.dark-mode .ss-item:focus{background:#2c3440}
+body.dark-mode .ss-section{color:#8ab8ff}
+body.dark-mode .ss-info{color:#aab}
+@media print{.ss-overlay,.ss-ring,.ss-hit{display:none!important}}
+</style>
+<script id="site-search-script">
+(function () {
+    var BLOCK = 'li,p,h1,h2,h3,h4,h5,h6,td,th,blockquote,dt,dd,figcaption';
+    var clean = function (s) { return (s || '').replace(/\s+/g, ' ').trim(); };
+    /* every readable block of text inside an element, in page order */
+    function blocks(root) {
+        var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, seen = new Set(), out = [];
+        while ((n = w.nextNode())) {
+            var p = n.parentElement;
+            if (!clean(n.nodeValue) || p.closest('script,style,select,noscript')) continue;
+            var el = p.closest(BLOCK) || p.closest('div') || p;
+            if (!seen.has(el)) { seen.add(el); out.push({ el: el, text: clean(el.textContent) }); }
+        }
+        return out;
+    }
+    var box, input, list, info, index = [], limit = 40, lastFocus, timer, marks = [];
+    function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+    function ui() {
+        if (box) return;
+        box = make('div', 'ss-overlay'); box.hidden = true;
+        var panel = make('div', 'ss-panel'); panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-label', 'Search this website');
+        var top = make('div', 'ss-top');
+        input = make('input', 'ss-input'); input.type = 'search'; input.placeholder = 'Search this website…'; input.setAttribute('aria-label', 'Search this website');
+        var x = make('button', 'ss-close', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Close search'); x.onclick = close;
+        top.append(input, x);
+        info = make('div', 'ss-info'); info.setAttribute('aria-live', 'polite');
+        list = make('div', 'ss-list');
+        panel.append(top, info, list); box.append(panel); document.body.append(box);
+        box.addEventListener('click', function (e) { if (e.target === box) close(); });
+        input.addEventListener('input', function () { limit = 40; show(); });
+        box.addEventListener('keydown', function (e) {
+            var items = [].slice.call(list.querySelectorAll('button')), i = items.indexOf(document.activeElement);
+            if (e.key === 'Escape') { e.preventDefault(); close(); }
+            else if (e.key === 'ArrowDown' && items.length) { e.preventDefault(); items[Math.min(i + 1, items.length - 1)].focus(); }
+            else if (e.key === 'ArrowUp' && items.length) { e.preventDefault(); (i > 0 ? items[i - 1] : input).focus(); }
+            else if (e.key === 'Enter' && e.target === input && items.length) { e.preventDefault(); items[0].click(); }
+        });
+    }
+    function open() {
+        ui(); clearMark(); lastFocus = document.activeElement;
+        box.hidden = false; document.documentElement.style.overflow = 'hidden';
+        input.value = ''; limit = 40; list.textContent = ''; info.textContent = 'Loading…';
+        input.focus();
+        setTimeout(function () { index = window.__siteContent.build(); show(); }, 30);
+    }
+    function close() {
+        box.hidden = true; document.documentElement.style.overflow = '';
+        if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    function marked(text, words) {
+        var frag = document.createDocumentFragment(), low = text.toLowerCase(), at = 0;
+        while (at < text.length) {
+            var best = -1, len = 0;
+            words.forEach(function (w) { var i = low.indexOf(w, at); if (i > -1 && (best < 0 || i < best)) { best = i; len = w.length; } });
+            if (best < 0) break;
+            frag.append(text.slice(at, best), make('mark', '', text.slice(best, best + len))); at = best + len;
+        }
+        frag.append(text.slice(at));
+        return frag;
+    }
+    function show() {
+        var q = clean(input.value).toLowerCase();
+        list.textContent = '';
+        if (!q) { info.textContent = 'Type a word, a phrase or even one letter.'; return; }
+        var words = q.split(' ');
+        var hits = index.filter(function (r) { var t = (r.title + ' ' + r.text).toLowerCase(); return words.every(function (w) { return t.indexOf(w) > -1; }); });
+        /* exact phrase first */
+        hits.sort(function (a, b) { return ((b.title + ' ' + b.text).toLowerCase().indexOf(q) > -1) - ((a.title + ' ' + a.text).toLowerCase().indexOf(q) > -1); });
+        info.textContent = hits.length ? hits.length + (hits.length === 1 ? ' result' : ' results') : 'No results for “' + input.value + '”.';
+        hits.slice(0, limit).forEach(function (r) {
+            var b = make('button', 'ss-item'); b.type = 'button';
+            var i = r.text.toLowerCase().indexOf(words[0]), from = Math.max(0, i - 50);
+            var snip = (from ? '…' : '') + r.text.slice(from, from + 160) + (r.text.length > from + 160 ? '…' : '');
+            var s = make('span', 'ss-section', r.title ? r.label + ' · ' + r.title : r.label), t = make('span', 'ss-text');
+            t.append(marked(snip, words)); b.append(s, t);
+            b.onclick = function () { close(); go(r, words); };
+            list.append(b);
+        });
+        if (hits.length > limit) {
+            var more = make('button', 'ss-item ss-more', 'Show more results'); more.type = 'button';
+            more.onclick = function () { limit += 40; show(); };
+            list.append(more);
+        }
+    }
+    function clearMark() { clearInterval(timer); marks.forEach(function (m) { m.remove(); }); marks = []; }
+    function find(r) {
+        var root = document.querySelector('.content-container');
+        if (!root) return null;
+        if (r.anchor === 'blog') return [].slice.call(root.querySelectorAll('.blog-post-title')).filter(function (e) { return clean(e.textContent) === r.title; })[0] || null;
+        var same = blocks(root).filter(function (b) { return b.text === r.text; });
+        var hit = same[r.nth] || same[0];
+        return hit ? hit.el : null;
+    }
+    /* draws the indicator on top of the page, so page re-renders cannot remove it */
+    function draw(el, words) {
+        marks.forEach(function (m) { m.remove(); }); marks = [];
+        function add(rect, cls, pad) {
+            var m = make('div', cls);
+            m.style.cssText = 'left:' + (rect.left + scrollX - pad) + 'px;top:' + (rect.top + scrollY - pad) + 'px;width:' + (rect.width + pad * 2) + 'px;height:' + (rect.height + pad * 2) + 'px';
+            document.body.append(m); marks.push(m);
+        }
+        add(el.getBoundingClientRect(), 'ss-ring', 6);
+        var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, count = 0;
+        while ((n = w.nextNode()) && count < 60) {
+            var low = n.nodeValue.toLowerCase();
+            words.forEach(function (word) {
+                for (var i = low.indexOf(word); i > -1 && count < 60; i = low.indexOf(word, i + word.length), count++) {
+                    var range = document.createRange(); range.setStart(n, i); range.setEnd(n, i + word.length);
+                    [].forEach.call(range.getClientRects(), function (rc) { add(rc, 'ss-hit', 0); });
+                }
+            });
+        }
+    }
+    function go(r, words) {
+        clearMark();
+        window.__siteContent.show(r);
+        if (r.external) return;
+        var ticks = 0, scrolls = 0;
+        timer = setInterval(function () {
+            ticks++;
+            var el = find(r);
+            if (el) {
+                /* first scroll waits for the page switch; second corrects for images loading */
+                if (ticks >= 4 && (scrolls === 0 || (scrolls === 1 && ticks >= 10))) {
+                    var rc = el.getBoundingClientRect();
+                    window.scrollTo({ top: Math.max(0, rc.top + scrollY - 110), behavior: scrolls ? 'auto' : 'smooth' });
+                    scrolls++;
+                }
+                if (scrolls) draw(el, words);
+            }
+            if (ticks > 40) clearMark();
+        }, 150);
+    }
+    window.addEventListener('pointerdown', function () { if (marks.length) clearMark(); });
+    window.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); }
+        else if (e.key === 'Escape') clearMark();
+    });
+    window.openSiteSearch = open;
+    window.__searchBlocks = blocks;
+})();
+
+window.__buildSearchIndex = function (tabs, view, posts) {
+    var out = [], clean = function (s) { return (s || '').replace(/\s+/g, ' ').trim(); };
+    tabs.forEach(function (tab) {
+        if (tab.id === 'blog') {
+            posts.forEach(function (post) {
+                var d = new DOMParser().parseFromString((post.content && post.content.$t) || '', 'text/html');
+                d.querySelectorAll('script,style').forEach(function (e) { e.remove(); });
+                var title = clean((post.title && post.title.$t) || 'Untitled Post');
+                out.push({ section: 'blog', label: tab.label, title: title, text: clean(d.body.textContent), anchor: 'blog' });
+            });
+            out.push({ section: 'blog', label: tab.label, title: '', text: tab.label, nth: 0 });
+            return;
+        }
+        var host = document.createElement('div'), root = ReactDOM.createRoot(host), element = view(tab.id);
+        if (element === null) { out.push({ section: tab.id, label: tab.label, title: '', text: tab.label, external: true }); return; }
+        try {
+            ReactDOM.flushSync(function () { root.render(element); });
+            var seen = {};
+            window.__searchBlocks(host).forEach(function (b) {
+                var nth = seen[b.text] || 0; seen[b.text] = nth + 1;
+                out.push({ section: tab.id, label: tab.label, title: '', text: b.text, nth: nth });
+            });
+        } catch (e) { console.warn('Search could not read ' + tab.id, e); }
+        root.unmount();
+    });
+    return out;
+};
+</script>
+<style id="scroll-line-style">
+#scroll-line{position:fixed;top:0;left:0;width:100%;height:3px;background:rgb(140,163,184);transform-origin:left;transform:scaleX(0);z-index:4000;pointer-events:none}
+@media print{#scroll-line{display:none}}
+</style>
+<script id="scroll-line-script">
+(function () {
+    var line = document.createElement('div'); line.id = 'scroll-line'; line.setAttribute('aria-hidden', 'true'); document.body.appendChild(line);
+    function update() {
+        var max = document.documentElement.scrollHeight - innerHeight;
+        line.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0) + ')';
+    }
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    /* page height changes when another tab is opened */
+    if (window.ResizeObserver) new ResizeObserver(update).observe(document.body);
+})();
+</script>
 </body>
 </html>
