@@ -3136,6 +3136,8 @@ body.dark-mode .theme-choice-pill .theme-choice-button.selected {background:#3b5
     <div style={{ fontSize: '0.875rem', color: 'var(--text-color)', marginBottom: '10px' }}>Abdul-Malik Seidu [<a href="https://www.researchgate.net/profile/Abdul-Malik-Seidu-2" aria-label="View Abdul-Malik Seidu's profile" style={{ color: 'var(--nav-hover)', textDecoration: 'none' }}>webpage</a>]</div>
     <div style={{ fontSize: '0.875rem', color: 'var(--text-color)', marginBottom: '10px' }}>Abdul Latif Abdul Rahaman [<a href="https://www.researchgate.net/profile/Abdul-Rahaman-7" aria-label="View Abdul Latif Abdul Rahaman's profile" style={{ color: 'var(--nav-hover)', textDecoration: 'none' }}>webpage</a>]</div>
     <div style={{ fontSize: '0.875rem', color: 'var(--text-color)', marginBottom: '10px' }}>Benjamin Laari Likibi [<a href="https://orcid.org/0009-0007-3573-5225" aria-label="View Benjamin Laari Likibi's profile" style={{ color: 'var(--nav-hover)', textDecoration: 'none' }}>webpage</a>]</div>
+    <div style={{ fontSize: '0.875rem', color: 'var(--text-color)', marginBottom: '10px' }}>Abdul Jalil Mahamud [<a href="https://orcid.org/0009-0008-6214-9413" aria-label="View Abdul Jalil Mahamud's profile" style={{ color: 'var(--nav-hover)', textDecoration: 'none' }}>webpage</a>]</div>
+    <div style={{ fontSize: '0.875rem', color: 'var(--text-color)', marginBottom: '10px' }}>Iddrisu Abdul-Razak [<a href="https://orcid.org/0009-0006-6301-9712" aria-label="View Iddrisu Abdul-Razak's profile" style={{ color: 'var(--nav-hover)', textDecoration: 'none' }}>webpage</a>]</div>
 </div>
 
 <h2 className="section-title">Peer Review</h2>
@@ -3201,7 +3203,7 @@ body.dark-mode .theme-choice-pill .theme-choice-button.selected {background:#3b5
                                 <button onClick={() => setShowContactForm(false)} style={{ background: 'none', border: 'none', color: '#666', fontSize: '21px', cursor: 'pointer', padding: '5px 10px' }} title="Close form">×</button>
                             </div>
                             <p style={{ marginBottom: '20px' }}>Please fill out the form below and I'll get back to you soon.</p>
-                            <form id="contactForm" action="https://formspree.io/f/xanrpwae" method="POST" onSubmit={handleContactSubmit}>
+                            <form id="contactForm" onReset={(e) => { const other = e.target.elements['other_subject']; other.style.display = 'none'; other.disabled = true; other.required = false; }} action="https://formspree.io/f/xanrpwae" method="POST" onSubmit={handleContactSubmit}>
                                 <input type="hidden" name="_gotcha" style={{ display: 'none' }} />
                                 <input type="hidden" name="_subject" value="New Message from Website Contact Form" />
                                 <div className="form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '15px' }}>
@@ -3216,7 +3218,25 @@ body.dark-mode .theme-choice-pill .theme-choice-button.selected {background:#3b5
                                 </div>
                                 <div className="form-group" style={{ marginBottom: '15px' }}>
                                     <label htmlFor="subject" style={{ display: 'block', marginBottom: '8px', fontWeight: '600', color: 'var(--text-color)', fontSize: '0.875rem' }}>Subject</label>
-                                    <input type="text" id="subject" name="_subject_secondary" style={{ width: '100%', padding: '12px', border: '1px solid var(--border-color)', borderRadius: '5px', backgroundColor: 'var(--card-bg)', color: 'var(--text-color)', fontSize: '14px' }} placeholder="What is this regarding?" />
+                                    <select id="subject" name="_subject_secondary" defaultValue="" style={{ width: '100%', padding: '12px', border: '1px solid var(--border-color)', borderRadius: '5px', backgroundColor: 'var(--card-bg)', color: 'var(--text-color)', fontSize: '14px' }} onChange={(e) => {
+                                        const other = e.target.form.elements['other_subject'];
+                                        const isOther = e.target.value === 'Other';
+                                        other.style.display = isOther ? 'block' : 'none';
+                                        other.disabled = !isOther;
+                                        other.required = isOther;
+                                        if (isOther) other.focus(); else other.value = '';
+                                    }}>
+                                        <option value="">What is this regarding?</option>
+                                        <option value="Research collaboration">Research collaboration</option>
+                                        <option value="Job opportunity">Job opportunity</option>
+                                        <option value="Peer review invitation">Peer review invitation</option>
+                                        <option value="Speaking or training invitation">Speaking or training invitation</option>
+                                        <option value="Question about a publication">Question about a publication</option>
+                                        <option value="Software or statistical tools">Software or statistical tools</option>
+                                        <option value="Student mentorship">Student mentorship</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <input type="text" name="other_subject" aria-label="Please specify your subject" placeholder="Please specify" disabled style={{ width: '100%', padding: '12px', border: '1px solid var(--border-color)', borderRadius: '5px', backgroundColor: 'var(--card-bg)', color: 'var(--text-color)', fontSize: '14px', display: 'none', marginTop: '10px' }} />
                                 </div>
                                 <div className="form-group" style={{ marginBottom: '15px' }}>
                                     <label htmlFor="message" style={{ display: 'block', marginBottom: '8px', fontWeight: '600', color: 'var(--text-color)', fontSize: '0.875rem' }}>Message *</label>
@@ -4045,7 +4065,7 @@ body.dark-mode .theme-choice-pill .theme-choice-button.selected {background:#3b5
                 { id: 'news', icon: 'fa-newspaper', label: 'News' },
                 { id: 'teaching', icon: 'fa-chalkboard-teacher', label: 'Teaching' },
                 { id: 'gallery', icon: 'fa-images', label: 'Gallery' },
-                { id: 'cv', icon: 'fa-file-alt', label: 'CV' },
+                { id: 'cv', icon: 'fa-file-alt', label: 'My CV' },
                 { id: 'figshare', icon: 'fa-database', label: 'Figshare' },
                 { id: 'connect', icon: 'fa-share-alt', label: 'Connect' }
             ];
@@ -4569,5 +4589,38 @@ window.__buildSearchIndex = function (tabs, view, posts) {
     if (window.ResizeObserver) new ResizeObserver(update).observe(document.body);
 })();
 </script>
+<style id="contact-card-style">
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #contact-form.expertise-section{box-sizing:border-box;border:1px solid var(--border-color,#d9dde3)!important;border-radius:12px!important;padding:24px clamp(16px,4vw,32px)!important;box-shadow:0 6px 20px rgba(0,0,0,.09)!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #contact-form.expertise-section>p:last-of-type{text-align:center!important;text-align-last:center!important;width:100%!important;margin:14px auto 0!important}
+@media screen{body.dark-mode #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #contact-form.expertise-section{border-color:#3a414d!important}}
+</style>
+<style id="contact-button-match">
+/* Contact Me uses the Send Message colour; size and movement are unchanged */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .contact-cta button,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .contact-cta button:hover,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .contact-cta button:focus,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .contact-cta button:active{background-color:#3498db!important;color:#fff!important}
+</style>
+<style id="send-button-size">
+/* same size and shape as the Contact Me button */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #contactForm button[type=submit]{display:flex!important;align-items:center;justify-content:center;gap:10px;box-sizing:border-box!important;width:var(--contact-btn-width,220px)!important;max-width:100%!important;height:var(--contact-btn-height,37px)!important;min-height:0!important;margin:0 auto!important;padding:10px 25px!important;border-radius:3px!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #contactForm button[type=submit] i{margin:0!important}
+</style>
+<script id="send-button-size-script">
+/* copies the live width of Contact Me, so the two stay equal on every screen */
+(function () {
+    function sync() {
+        var b = document.querySelector('.contact-cta button');
+        if (b && b.offsetWidth) { document.documentElement.style.setProperty('--contact-btn-width', b.offsetWidth + 'px'); document.documentElement.style.setProperty('--contact-btn-height', b.offsetHeight + 'px'); }
+    }
+    new MutationObserver(sync).observe(document.getElementById('root'), { childList: true, subtree: true });
+    addEventListener('resize', sync);
+    sync();
+})();
+</script>
+<style id="narrow-desktop-fit">
+@media screen and (min-width:901px) and (max-width:1000px){
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck .top-tabs-inner button.brand{font-size:11px!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck .top-tabs-inner .top-tabs-shell{padding-left:168px!important;padding-right:0!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck .top-tabs-shell .top-tab{padding-left:2px!important;padding-right:2px!important}
+}
+</style>
 </body>
 </html>
