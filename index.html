@@ -2463,6 +2463,13 @@ body.dark-mode .theme-choice-pill .theme-choice-button:hover {background:#303d4d
 body.dark-mode .theme-choice-pill .theme-choice-button.selected {background:#3b526a;color:#e0efff;}
 @media(prefers-reduced-motion:reduce){.theme-choice-pill .theme-choice-button{transition:none;}}
 </style>
+<style id="link-colour">
+/* Text link colour (light mode), matched to the reference screenshot. */
+html body:not(.dark-mode) #root#root#root#root#root#root#root#root#root a[href]:not(.profile-social-icon,.top-tab,.brand,.ahs-btn,.app-link,.featured-link,.certificate-link,.connect-social-item,.read-post-btn):not(.header-social a),
+html body:not(.dark-mode) #root#root#root#root#root#root#root#root#root a[href]:not(.profile-social-icon,.top-tab,.brand,.ahs-btn,.app-link,.featured-link,.certificate-link,.connect-social-item,.read-post-btn):not(.header-social a):visited,
+html body:not(.dark-mode) #root#root#root#root#root#root#root#root#root a[href]:not(.profile-social-icon,.top-tab,.brand,.ahs-btn,.app-link,.featured-link,.certificate-link,.connect-social-item,.read-post-btn):not(.header-social a):hover,
+html body:not(.dark-mode) #root#root#root#root#root#root#root#root#root a[href]:not(.profile-social-icon,.top-tab,.brand,.ahs-btn,.app-link,.featured-link,.certificate-link,.connect-social-item,.read-post-btn):not(.header-social a) :is(span,strong,b,em,i:not([class*="fa-"],[class*="ai-"])){color:#092f9d!important;border-color:#092f9d!important;}
+</style>
 </head>
 <body>
     <div id="root"></div>
@@ -4327,14 +4334,14 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
             if (wide.matches) space = header.querySelector('.top-tabs-shell').offsetHeight;
             else if (!header.querySelector('.mobile-menu-open')) space = inner.offsetHeight;
         }
-        var y = window.pageYOffset;
+        var y = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
         var next = wide.matches ? y > 0 : y > space;
         if (next !== stuck) {
             header.style.setProperty('--nav-space', space + 'px');
             header.classList.toggle('nav-stuck', next);
         }
     }
-    window.addEventListener('scroll', update, { passive: true });
+    document.addEventListener('scroll', update, { capture: true, passive: true });
     window.addEventListener('resize', function () {
         var header = document.querySelector('.top-tabs-wrap');
         if (header) header.classList.remove('nav-stuck');
@@ -4622,5 +4629,136 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .top-tabs-wrap.nav-stuck .top-tabs-shell .top-tab{padding-left:2px!important;padding-right:2px!important}
 }
 </style>
+<span id="gt" class="notranslate" translate="no" hidden></span>
+<template id="gt-template">
+<style>
+:host{display:inline-flex;flex:0 0 auto;position:relative;margin-left:8px;font:400 14px/1.4 Arial,sans-serif;text-align:left;z-index:2000}
+button{cursor:pointer;padding:0;box-sizing:border-box;width:36px;height:36px;border-radius:50%;background:#f5f7fa;border:1px solid #e2e8f0;color:#173c60;display:grid;place-items:center}
+button:hover,button[aria-expanded="true"]{background:#dce7f1}
+button:focus-visible{outline:2px solid #8ab4f8;outline-offset:2px}
+svg{width:19px;height:19px}
+ul{position:fixed;inset:auto;width:200px;max-height:min(360px,65vh);overflow:auto;list-style:none;margin:0;padding:6px 0;background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 10px 30px #0003}
+a{display:block;padding:8px 16px;color:#141413;text-decoration:none}
+a:hover,a:focus-visible{background:#eef4fb}
+#gt-tip{position:fixed;inset:auto;margin:0;padding:8px 14px;background:#fff;color:#111;border:1px solid #d9dde3;border-radius:6px;box-shadow:0 4px 14px #0003;font-size:14px;white-space:nowrap;cursor:pointer;overflow:visible}
+#gt-tip:popover-open{animation:gt-drop .35s ease-out}
+@keyframes gt-drop{from{opacity:0;transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){#gt-tip:popover-open{animation:none}}
+</style>
+<button type="button" popovertarget="gt-menu" aria-label="Translate this page" title="Translate this page" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h11M8.5 3v2M11.5 5c-1 5-4 8-8.5 10M5.5 9c1.5 3 4 5 7 6M12 21l4.5-10L21 21M13.8 17h5.4"/></svg></button><ul id="gt-menu" popover></ul>
+</template>
+<script>
+(function(){
+  var host=document.getElementById('gt'),root=host.attachShadow({mode:'open'});
+  root.appendChild(document.getElementById('gt-template').content.cloneNode(true));
+  var btn=root.querySelector('button'),list=root.querySelector('ul');
+  list.addEventListener('beforetoggle',function(e){
+    var open=e.newState==='open',b=btn.getBoundingClientRect();
+    btn.setAttribute('aria-expanded',open);
+    if(open){list.style.top=(b.bottom+8)+'px';list.style.right=Math.max(8,document.documentElement.clientWidth-b.right)+'px';}
+  });
+  window.addEventListener('scroll',function(){if(list.matches(':popover-open'))list.hidePopover();},{passive:true});
+  // Desktop: beside the theme switch. Phones: beside the menu button.
+  var phone=window.matchMedia('(max-width:900px)');
+  function place(){
+    var t=document.querySelector(phone.matches?'.mobile-menu-toggle':'.theme-choice-pill');
+    if(!t)return false;
+    if(phone.matches){host.style.order='0';t.parentNode.insertBefore(host,t);host.style.order='1';}
+    else{host.style.order='';t.parentNode.appendChild(host);}
+    host.style.setProperty('margin','0 0 0 8px','important');host.hidden=false;return true;
+  }
+  if(!place()){var mo=new MutationObserver(function(){if(place())mo.disconnect();});mo.observe(document.getElementById('root'),{childList:true,subtree:true});}
+  phone.addEventListener('change',place);
+  var langs={en:'English (original)',fr:'Français',es:'Español',pt:'Português',ar:'العربية','zh-CN':'中文（简体）',hi:'हिन्दी',bn:'বাংলা',ur:'اردو',ru:'Русский',de:'Deutsch',it:'Italiano',ja:'日本語',ko:'한국어',tr:'Türkçe',id:'Bahasa Indonesia',vi:'Tiếng Việt',fa:'فارسی',sw:'Kiswahili',ha:'Hausa',ak:'Twi',ee:'Eʋegbe',yo:'Yorùbá',ig:'Igbo',am:'አማርኛ'};
+  function original(){
+    var proxied=/\.translate\.goog$/.test(location.hostname),local=location.protocol==='file:';
+    var q=new URLSearchParams(location.search);
+    Array.from(q.keys()).forEach(function(k){if(k.indexOf('_x_tr_')===0)q.delete(k);});
+    var s=q.toString();
+    return 'https://www.mudasiribrahim.com'+(local?'/':location.pathname+(s?'?'+s:''))+(proxied||!local?location.hash:'');
+  }
+  function url(code){
+    return code==='en'?original():'https://translate.google.com/translate?sl=en&tl='+code+'&u='+encodeURIComponent(original());
+  }
+  Object.keys(langs).forEach(function(code){
+    var li=document.createElement('li'),a=document.createElement('a');
+    a.textContent=langs[code];a.lang=code;a.href=url(code);a.target='_top';
+    a.addEventListener('click',function(){a.href=url(code);list.hidePopover();});
+    li.appendChild(a);list.appendChild(li);
+  });
+  // First visit only: a small message pointing at the translate button.
+  (function(){
+    var KEY='gt-tip-seen-v5';
+    if(/\.translate\.goog$/.test(location.hostname)||!list.showPopover)return;
+    try{if(localStorage.getItem(KEY))return;}catch(e){}
+    var tip=document.createElement('div');
+    tip.id='gt-tip';tip.setAttribute('popover','manual');tip.setAttribute('role','status');
+    // Written in the visitor's browser language when it is listed here.
+    var words={fr:'Traduire la page',es:'Traducir la página',pt:'Traduzir a página',ar:'ترجمة الصفحة',zh:'翻译此页面',de:'Seite übersetzen',sw:'Tafsiri ukurasa'};
+    var lang=(navigator.language||'en').slice(0,2);
+    tip.textContent=words[lang]||'Translate page';tip.lang=words[lang]?lang:'en';tip.dir=lang==='ar'?'rtl':'ltr';
+    root.appendChild(tip);
+    var timer,shown=0;
+    function close(){
+      clearInterval(timer);if(tip.matches(':popover-open'))tip.hidePopover();
+      try{localStorage.setItem(KEY,'1');}catch(e){}
+    }
+    tip.addEventListener('click',function(){close();list.showPopover();});
+    btn.addEventListener('click',close);
+    // Keeps the message beside the button while the page loads, scrolls or resizes.
+    timer=setInterval(function(){
+      var b=btn.getBoundingClientRect(),w=document.documentElement.clientWidth;
+      if(!b.width||b.bottom<0||b.top>innerHeight||document.hidden){if(tip.matches(':popover-open'))tip.hidePopover();return;}
+      if(!tip.matches(':popover-open'))tip.showPopover();
+      // Centred under the translate button, kept inside the screen.
+      tip.style.right='auto';tip.style.top=(b.bottom+8)+'px';
+      tip.style.left=Math.max(8,Math.min(b.left+b.width/2-tip.offsetWidth/2,w-tip.offsetWidth-8))+'px';
+      if(++shown>=25)close(); // vanishes after about 5 seconds
+    },200);
+  })();
+})();
+</script>
+<script id="exit-translation-script">
+/* Shown only on Google's translated copy: one click returns to the original site, in any language. */
+(function(){
+  if(!/\.translate\.goog$/.test(location.hostname))return;
+  var b=document.createElement('button');
+  b.type='button';b.id='exit-translation';b.className='notranslate';b.setAttribute('translate','no');
+  b.textContent='\u2715 English';b.title='Exit translation';b.setAttribute('aria-label','Exit translation and return to the English page');
+  b.style.cssText='position:fixed;left:14px;bottom:14px;z-index:2147483647;padding:12px 18px;border:1px solid #fff;border-radius:999px;background:#173c60;color:#fff;font:14px Arial,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)';
+  b.onclick=function(){
+    var q=new URLSearchParams(location.search);
+    Array.from(q.keys()).forEach(function(k){if(k.indexOf('_x_tr_')===0)q.delete(k);});
+    var s=q.toString();
+    window.open('https://www.mudasiribrahim.com'+location.pathname+(s?'?'+s:'')+location.hash,'_top');
+  };
+  document.body.appendChild(b);
+})();
+</script>
+<script id="translated-header-script">
+/* Translated copy only: keep the pinned tabs below Google's top bar instead of hidden behind it. */
+(function(){
+  if(!/\.translate\.goog$/.test(location.hostname))return;
+  var sel='html body '+new Array(45).join('#root')+' .page-card .top-tabs-wrap.nav-stuck ';
+  var st=document.createElement('style');
+  st.textContent='@media screen{'+sel+'.top-tabs-inner button.brand{top:var(--gt-bar,0px)!important}'+
+    '@media (min-width:901px){'+sel+'.top-tabs-inner .top-tabs-shell{top:var(--gt-bar,0px)!important}}'+
+    '@media (max-width:900px){'+sel+'.top-tabs-inner{top:var(--gt-bar,0px)!important}}}';
+  document.body.appendChild(st);
+  var last=-1;
+  function fit(){
+    var h=0;
+    [].forEach.call(document.querySelectorAll('iframe'),function(f){
+      var r=f.getBoundingClientRect(),c=getComputedStyle(f);
+      if(c.position==='fixed'&&c.visibility!=='hidden'&&r.top<=1&&r.bottom>0&&r.height<150&&r.width>innerWidth*0.8)h=Math.max(h,r.bottom);
+    });
+    if(h!==last){last=h;document.documentElement.style.setProperty('--gt-bar',h+'px');}
+  }
+  document.addEventListener('scroll',fit,{capture:true,passive:true});
+  addEventListener('resize',fit);
+  setInterval(fit,500);
+  fit();
+})();
+</script>
 </body>
 </html>
