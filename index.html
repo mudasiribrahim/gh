@@ -18,7 +18,6 @@
     <meta name="robots" content="index, follow">
     <meta name="googlebot" content="index, follow">
     <meta name="google-site-verification" content="PGq_oDNzKGPvdcDK-DzNc2VYrCckkJxWLyiqq7OdHq0" />
-    <meta name="google-site-verification" content="wziTcVA66OowBWGGGHsar8ky99roP427M_3ZTu8x1sI" />
     
     <!-- FAVICON -->
     <link rel="icon" href="https://raw.githubusercontent.com/mudasiribrahim/gh/main/favicon-32x32.png" type="image/png">
@@ -4676,7 +4675,7 @@ a:hover,a:focus-visible{background:#eef4fb}
     var q=new URLSearchParams(location.search);
     Array.from(q.keys()).forEach(function(k){if(k.indexOf('_x_tr_')===0)q.delete(k);});
     var s=q.toString();
-    return 'https://www.mudasiribrahim.com'+(local?'/':location.pathname+(s?'?'+s:''))+(proxied||!local?location.hash:'');
+    return 'https://www.mudasiribrahim.com'+(local?'/':(location.pathname.replace(/^\/gh(?=\/|$)/i,'')||'/')+(s?'?'+s:''))+(proxied||!local?location.hash:'');
   }
   function url(code){
     return code==='en'?original():'https://translate.google.com/translate?sl=en&tl='+code+'&u='+encodeURIComponent(original());
@@ -4731,7 +4730,7 @@ a:hover,a:focus-visible{background:#eef4fb}
     var q=new URLSearchParams(location.search);
     Array.from(q.keys()).forEach(function(k){if(k.indexOf('_x_tr_')===0)q.delete(k);});
     var s=q.toString();
-    window.open('https://www.mudasiribrahim.com'+location.pathname+(s?'?'+s:'')+location.hash,'_top');
+    window.open('https://www.mudasiribrahim.com'+(location.pathname.replace(/^\/gh(?=\/|$)/i,'')||'/')+(s?'?'+s:'')+location.hash,'_top');
   };
   document.body.appendChild(b);
 })();
