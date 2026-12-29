@@ -4670,12 +4670,18 @@ a:hover,a:focus-visible{background:#eef4fb}
   if(!place()){var mo=new MutationObserver(function(){if(place())mo.disconnect();});mo.observe(document.getElementById('root'),{childList:true,subtree:true});}
   phone.addEventListener('change',place);
   var langs={en:'English (original)',fr:'Français',es:'Español',pt:'Português',ar:'العربية','zh-CN':'中文（简体）',hi:'हिन्दी',bn:'বাংলা',ur:'اردو',ru:'Русский',de:'Deutsch',it:'Italiano',ja:'日本語',ko:'한국어',tr:'Türkçe',id:'Bahasa Indonesia',vi:'Tiếng Việt',fa:'فارسی',sw:'Kiswahili',ha:'Hausa',ak:'Twi',ee:'Eʋegbe',yo:'Yorùbá',ig:'Igbo',am:'አማርኛ'};
+  function siteOrigin(){
+    var h=location.hostname;
+    if(!/\.translate\.goog$/.test(h))return location.origin;
+    /* Google writes "." as "-" and "-" as "--" */
+    return 'https://'+h.replace(/\.translate\.goog$/,'').replace(/--|-/g,function(m){return m==='-'?'.':'-';});
+  }
   function original(){
     var proxied=/\.translate\.goog$/.test(location.hostname),local=location.protocol==='file:';
     var q=new URLSearchParams(location.search);
     Array.from(q.keys()).forEach(function(k){if(k.indexOf('_x_tr_')===0)q.delete(k);});
     var s=q.toString();
-    return 'https://www.mudasiribrahim.com'+(local?'/':(location.pathname.replace(/^\/gh(?=\/|$)/i,'')||'/')+(s?'?'+s:''))+(proxied||!local?location.hash:'');
+    return (local?'https://www.mudasiribrahim.com/':siteOrigin()+location.pathname+(s?'?'+s:''))+(proxied||!local?location.hash:'');
   }
   function url(code){
     return code==='en'?original():'https://translate.google.com/translate?sl=en&tl='+code+'&u='+encodeURIComponent(original());
@@ -4722,6 +4728,12 @@ a:hover,a:focus-visible{background:#eef4fb}
 /* Shown only on Google's translated copy: one click returns to the original site, in any language. */
 (function(){
   if(!/\.translate\.goog$/.test(location.hostname))return;
+  function siteOrigin(){
+    var h=location.hostname;
+    if(!/\.translate\.goog$/.test(h))return location.origin;
+    /* Google writes "." as "-" and "-" as "--" */
+    return 'https://'+h.replace(/\.translate\.goog$/,'').replace(/--|-/g,function(m){return m==='-'?'.':'-';});
+  }
   var b=document.createElement('button');
   b.type='button';b.id='exit-translation';b.className='notranslate';b.setAttribute('translate','no');
   b.textContent='\u2715 English';b.title='Exit translation';b.setAttribute('aria-label','Exit translation and return to the English page');
@@ -4730,7 +4742,7 @@ a:hover,a:focus-visible{background:#eef4fb}
     var q=new URLSearchParams(location.search);
     Array.from(q.keys()).forEach(function(k){if(k.indexOf('_x_tr_')===0)q.delete(k);});
     var s=q.toString();
-    window.open('https://www.mudasiribrahim.com'+(location.pathname.replace(/^\/gh(?=\/|$)/i,'')||'/')+(s?'?'+s:'')+location.hash,'_top');
+    window.open(siteOrigin()+location.pathname+(s?'?'+s:'')+location.hash,'_top');
   };
   document.body.appendChild(b);
 })();
