@@ -2471,6 +2471,17 @@ html body:not(.dark-mode) #root#root#root#root#root#root#root#root#root a[href]:
 html body:not(.dark-mode) #root#root#root#root#root#root#root#root#root a[href]:not(.profile-social-icon,.top-tab,.brand,.ahs-btn,.app-link,.featured-link,.certificate-link,.connect-social-item,.read-post-btn):not(.header-social a):hover,
 html body:not(.dark-mode) #root#root#root#root#root#root#root#root#root a[href]:not(.profile-social-icon,.top-tab,.brand,.ahs-btn,.app-link,.featured-link,.certificate-link,.connect-social-item,.read-post-btn):not(.header-social a) :is(span,strong,b,em,i:not([class*="fa-"],[class*="ai-"])){color:#092f9d!important;border-color:#092f9d!important;}
 </style>
+<style id="ghana-clock-style">
+/* time and date always on one line */
+.ghana-clock { width: 0; min-width: 100%; justify-content: flex-end; }
+@media (max-width: 700px) { .ghana-clock { justify-content: flex-start; } }
+@media (min-width: 701px) { .ghana-clock { margin-left: -24px; } }
+/* wide screens: extends to the right of Back to Top */
+@media (min-width: 1440px) {
+  .page-card .bottom-footer-right { position: relative; }
+  .page-card .ghana-clock { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 24px; width: max-content; min-width: 0; }
+}
+</style>
 </head>
 <body>
     <div id="root"></div>
@@ -2712,6 +2723,28 @@ html body:not(.dark-mode) #root#root#root#root#root#root#root#root#root a[href]:
                         </div>
                     )}
                 </div>
+            );
+        };
+
+        /* ====== GHANA TIME AND DATE (footer) ====== */
+        const GhanaClock = () => {
+            const [now, setNow] = React.useState(new Date());
+            React.useEffect(() => {
+                const timer = setInterval(() => setNow(new Date()), 1000);
+                return () => clearInterval(timer);
+            }, []);
+            const time = now.toLocaleTimeString('en-US', { timeZone: 'Africa/Accra', hour: 'numeric', minute: '2-digit', hour12: true });
+            const date = now.toLocaleDateString('en-GB', { timeZone: 'Africa/Accra', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+            return (
+                <button type="button" className="bottom-footer-btn ghana-clock" title="Current time and date in Ghana" style={{ cursor: 'default', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                    <svg width="21" height="14" viewBox="0 0 30 20" role="img" aria-label="Flag of Ghana" style={{ flexShrink: 0 }}>
+                        <rect width="30" height="20" fill="#006B3F" />
+                        <rect width="30" height="13.34" fill="#FCD116" />
+                        <rect width="30" height="6.67" fill="#CE1126" />
+                        <polygon points="15,6.67 16.5,11.28 12.58,8.43 17.42,8.43 13.5,11.28" fill="#000000" />
+                    </svg>
+                    <span className="ghana-clock-text"><span>GH {time}</span><span className="ghana-clock-sep">, </span><span>{date}</span></span>
+                </button>
             );
         };
 
@@ -4267,6 +4300,7 @@ html body #root#root#root#root#root#root#root .page-card .top-tabs-wrap .top-tab
                                     <button className="bottom-footer-btn" onClick={delayedScrollToTop}>
                                         <i className="fas fa-arrow-up"></i> Back to Top
                                     </button>
+                                    <GhanaClock />
                                     {activeSection === 'connect' && (
                                         <a className="bottom-footer-github" href="https://github.com/mudasiribrahim/gh" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                                             <i className="fab fa-github"></i>
@@ -4862,6 +4896,181 @@ var x=document.createElement('button');x.type='button';x.textContent='×';x.setA
 g.append(t,x);document.body.appendChild(g);setTimeout(function(){g.remove()},7000)},2000);$('sa-x').onclick=function(){toggle(false);btn.focus()};
 box.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Escape'){toggle(false);btn.focus()}});
 $('sa-form').onsubmit=function(e){e.preventDefault();var q=inp.value.trim();if(q){inp.value='';ask(q)}};
+})();
+</script>
+<!-- ====== LOCATION MAP (Leaflet + OpenStreetMap, free, no API key) ====== -->
+<style id="location-map-style">
+#loc-map-dialog { width: min(760px, calc(100vw - 24px)); max-height: calc(100vh - 24px); margin: auto; padding: 0; border: 0; border-radius: 10px; background: #fff; color: #141413; font-family: Arial, Helvetica, sans-serif; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+#loc-map-dialog::backdrop { background: rgba(0,0,0,.55); }
+#loc-map-dialog .lm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; }
+#loc-map-dialog .lm-title { flex: 1 1 100%; margin: 0; font-size: 16px; font-weight: 700; padding-right: 40px; }
+#loc-map-dialog button { font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid #092f9d; border-radius: 4px; background: transparent; color: #092f9d; cursor: pointer; }
+#loc-map-dialog button[aria-pressed="true"] { background: #092f9d; color: #fff; }
+#loc-map-dialog .lm-close { position: absolute; top: 6px; right: 8px; border: 0; font-size: 24px; line-height: 1; }
+#loc-map { height: min(62vh, 520px); width: 100%; }
+#loc-map-dialog .lm-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 8px 12px; font-size: 13px; }
+#loc-map-dialog .lm-foot a { color: #092f9d !important; }
+#loc-map-dialog .lm-wrap { background: inherit; }
+#loc-map-dialog.is-full { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; border-radius: 0; }
+#loc-map-dialog.is-full .lm-wrap { display: flex; flex-direction: column; height: 100%; }
+#loc-map-dialog.is-full .lm-stage { flex: 1; min-height: 0; }
+#loc-map-dialog.is-full #loc-map { height: 100%; }
+#loc-map-dialog .lm-stage { position: relative; }
+#loc-map-dialog .lm-stage .lm-full { position: absolute; top: 10px; right: 10px; z-index: 1000; background: #092f9d; border: 2px solid #fff; color: #fff; font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+#loc-map-dialog .lm-wrap:fullscreen { background: #fff; }
+body.dark-mode #loc-map-dialog .lm-wrap:fullscreen { background: #1e1e1e; }
+body.dark-mode #loc-map-dialog { background: #1e1e1e; color: #f0f0f0; }
+body.dark-mode #loc-map-dialog button { border-color: #8ab4f8; color: #8ab4f8; }
+body.dark-mode #loc-map-dialog button[aria-pressed="true"] { background: #092f9d; color: #fff; }
+body.dark-mode #loc-map-dialog .lm-foot a { color: #8ab4f8 !important; }
+</style>
+<dialog id="loc-map-dialog" aria-labelledby="loc-map-title">
+    <div class="lm-wrap">
+    <div class="lm-bar">
+        <h2 class="lm-title" id="loc-map-title">Tamale, Northern Region, Ghana</h2>
+        <button type="button" data-view="tamale">Tamale</button>
+        <button type="button" data-view="region">Northern Region</button>
+        <button type="button" data-view="ghana">Ghana</button>
+        <button type="button" class="lm-close" aria-label="Close map">&times;</button>
+    </div>
+    <div class="lm-stage">
+        <div id="loc-map"></div>
+        <button type="button" class="lm-full" aria-pressed="false">Full screen</button>
+    </div>
+    <div class="lm-foot">
+        <span id="loc-map-status" role="status"></span>
+        <a href="https://www.google.com/maps/place/Tamale,+Northern+Region,+Ghana" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+    </div>
+    </div>
+</dialog>
+<script>
+(function () {
+    var CDN = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/';
+    var TAMALE = [9.4008, -0.8393];
+    var AREAS = {
+        region: { query: 'Northern Region, Ghana', type: 'state', bounds: [[8.5, -1.8], [10.5, 0.6]] },
+        ghana: { query: 'Ghana', type: 'country', bounds: [[4.7, -3.3], [11.2, 1.2]] }
+    };
+    var dialog = document.getElementById('loc-map-dialog');
+    var status = document.getElementById('loc-map-status');
+    var map, outline, loading, current;
+
+    function addStyle(href) {
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = href;
+        document.head.appendChild(css);
+    }
+
+    function addScript(src) {
+        return new Promise(function (resolve, reject) {
+            var js = document.createElement('script');
+            js.src = src;
+            js.onload = resolve;
+            js.onerror = function () { js.remove(); reject(); };
+            document.head.appendChild(js);
+        });
+    }
+
+    function loadLeaflet() {
+        if (loading) return loading;
+        var GL = 'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/';
+        addStyle(CDN + 'leaflet.min.css');
+        addStyle(GL + 'maplibre-gl.css');
+        loading = addScript(CDN + 'leaflet.min.js')
+            .then(function () { return addScript(GL + 'maplibre-gl.js'); })
+            .then(function () { return addScript('https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js'); })
+            .catch(function (e) { loading = null; throw e; });
+        return loading;
+    }
+
+    /* Boundary outlines come from OpenStreetMap's free search service, once per area */
+    function getShape(area) {
+        if (!area.shape) {
+            var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=gh&polygon_geojson=1&polygon_threshold=0.005&featureType=' + area.type + '&q=' + encodeURIComponent(area.query);
+            area.shape = fetch(url, { referrerPolicy: 'strict-origin-when-cross-origin' })
+                .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+                .then(function (d) { if (!d[0] || !/Polygon/.test(d[0].geojson.type)) throw new Error(); return d[0].geojson; })
+                .catch(function (e) { area.shape = null; throw e; });
+        }
+        return area.shape;
+    }
+
+    function show(view) {
+        current = view;
+        dialog.querySelectorAll('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.view === view); });
+        if (!map) return;
+        if (outline) { outline.remove(); outline = null; }
+        status.textContent = '';
+        if (view === 'tamale') { map.setView(TAMALE, 12); return; }
+        var area = AREAS[view];
+        map.fitBounds(area.bounds);
+        status.textContent = 'Loading boundary\u2026';
+        getShape(area).then(function (shape) {
+            if (current !== view) return;
+            if (outline) outline.remove();
+            outline = L.geoJSON(shape, { style: { color: '#092f9d', weight: 2, fillOpacity: 0.1 }, interactive: false }).addTo(map);
+            map.fitBounds(outline.getBounds());
+            status.textContent = '';
+        }).catch(function () {
+            if (current === view) status.textContent = 'Boundary outline is unavailable right now.';
+        });
+    }
+
+    function open(fallbackUrl) {
+        dialog.showModal();
+        status.textContent = 'Loading map\u2026';
+        show('tamale');
+        status.textContent = map ? '' : 'Loading map\u2026';
+        loadLeaflet().then(function () {
+            if (!map) {
+                map = L.map('loc-map').setView(TAMALE, 12);
+                /* OpenFreeMap: free, no API key; map data from OpenStreetMap */
+                L.maplibreGL({ style: 'https://tiles.openfreemap.org/styles/liberty' }).addTo(map);
+                map.setMaxZoom(19);
+                map.attributionControl.addAttribution('<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://openmaptiles.org" target="_blank" rel="noopener">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>');
+                L.marker(TAMALE, { icon: L.icon({ iconUrl: CDN + 'images/marker-icon.png', iconRetinaUrl: CDN + 'images/marker-icon-2x.png', shadowUrl: CDN + 'images/marker-shadow.png', iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34] }) }).addTo(map).bindPopup('Tamale');
+            }
+            map.invalidateSize();
+            show(current);
+        }).catch(function () {
+            dialog.close();
+            window.location.href = fallbackUrl;
+        });
+    }
+
+    var wrap = dialog.querySelector('.lm-wrap');
+    var fullButton = dialog.querySelector('.lm-full');
+
+    /* Fills the window everywhere; also uses true full screen where the browser allows it */
+    function setFull(on) {
+        dialog.classList.toggle('is-full', on);
+        fullButton.textContent = on ? 'Exit full screen' : 'Full screen';
+        fullButton.setAttribute('aria-pressed', on);
+        if (on && wrap.requestFullscreen) wrap.requestFullscreen().catch(function () {});
+        if (!on && document.fullscreenElement === wrap) document.exitFullscreen().catch(function () {});
+        setTimeout(function () { if (map) map.invalidateSize(); }, 250);
+    }
+
+    document.addEventListener('fullscreenchange', function () {
+        if (!document.fullscreenElement && dialog.classList.contains('is-full')) setFull(false);
+        else if (map) map.invalidateSize();
+    });
+    dialog.addEventListener('close', function () { setFull(false); });
+    fullButton.addEventListener('click', function () { setFull(!dialog.classList.contains('is-full')); });
+
+    document.addEventListener('click', function (e) {
+        var link = e.target.closest && e.target.closest('a[href*="google.com/maps/place/Tamale"]');
+        if (!link || dialog.contains(link) || !dialog.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        open(link.href);
+    }, true);
+
+    dialog.addEventListener('click', function (e) {
+        if (e.target === dialog || e.target.closest('.lm-close')) { dialog.close(); return; }
+        var b = e.target.closest('[data-view]');
+        if (b) show(b.dataset.view);
+    });
 })();
 </script>
 </body>
