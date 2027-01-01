@@ -5106,34 +5106,5 @@ body.dark-mode #loc-map-dialog .lm-foot a { color: #8ab4f8 !important; }
     });
 })();
 </script>
-<style id="footer-align-style">
-/* laptops: copyright starts at the card's left border, time ends at its right border, even spacing */
-@media (min-width:761px){
-html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .bottom-footer .bottom-footer-inner{justify-content:space-between!important;padding-left:0!important;padding-right:0!important;column-gap:min(24px,1.9vw)!important;}
-html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .bottom-footer .bottom-footer-inner :is(.bottom-footer-left,.bottom-footer-right){display:contents!important;}
-}
-</style>
-<script id="footer-align-script">
-(function () {
-    function align() {
-        var card = document.querySelector('.content-container'), foot = document.querySelector('.bottom-footer-inner');
-        if (!card || !foot) return;
-        ['width', 'max-width', 'margin-left', 'margin-right'].forEach(function (p) { foot.style.removeProperty(p); });
-        if (!window.matchMedia('(min-width:761px)').matches) return;
-        var set = function (p, v) { foot.style.setProperty(p, v, 'important'); };
-        set('max-width', 'none'); set('margin-left', '0px'); set('margin-right', '0px'); set('width', card.offsetWidth + 'px');
-        var box = foot.getBoundingClientRect(), zoom = box.width / foot.offsetWidth || 1;
-        var target = card.getBoundingClientRect();
-        set('width', (target.width / zoom) + 'px');
-        set('margin-left', ((target.left - foot.getBoundingClientRect().left) / zoom) + 'px');
-    }
-    var queued = false;
-    function later() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; align(); }); } }
-    window.addEventListener('resize', later);
-    new ResizeObserver(later).observe(document.body);
-    new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
-    later();
-})();
-</script>
 </body>
 </html>
