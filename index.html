@@ -2472,14 +2472,22 @@ html body:not(.dark-mode) #root#root#root#root#root#root#root#root#root a[href]:
 html body:not(.dark-mode) #root#root#root#root#root#root#root#root#root a[href]:not(.profile-social-icon,.top-tab,.brand,.ahs-btn,.app-link,.featured-link,.certificate-link,.connect-social-item,.read-post-btn):not(.header-social a) :is(span,strong,b,em,i:not([class*="fa-"],[class*="ai-"])){color:#092f9d!important;border-color:#092f9d!important;}
 </style>
 <style id="ghana-clock-style">
+/* phones: original style */
+@media (max-width:760px){
 /* time and date always on one line */
 .ghana-clock { width: 0; min-width: 100%; justify-content: flex-end; }
 @media (max-width: 700px) { .ghana-clock { justify-content: flex-start; } }
 @media (min-width: 701px) { .ghana-clock { margin-left: -24px; } }
-/* wide screens: extends to the right of Back to Top */
-@media (min-width: 1440px) {
-  .page-card .bottom-footer-right { position: relative; }
-  .page-card .ghana-clock { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 24px; width: max-content; min-width: 0; }
+}
+/* laptops: one horizontal line */
+@media (min-width:761px){
+/* copyright, Print Page, Back to Top, date and time: always one horizontal line */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .bottom-footer .bottom-footer-inner{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:1.6em!important;font-size:min(13px,calc((100vw - 72px) / 55))!important;}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .bottom-footer .bottom-footer-inner :is(.bottom-footer-left,.bottom-footer-right){display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;flex:0 0 auto!important;width:auto!important;margin:0!important;padding:0!important;font-size:inherit!important;}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .bottom-footer .bottom-footer-right{column-gap:1.6em!important;}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .bottom-footer .bottom-footer-inner :is(p,button,a,span,i){font-size:min(13px,calc((100vw - 72px) / 55))!important;white-space:nowrap!important;margin:0!important;}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .bottom-footer .bottom-footer-right > *{flex:0 0 auto!important;width:auto!important;min-width:0!important;padding-inline:0!important;gap:.4em!important;}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .page-card .bottom-footer .ghana-clock svg{width:1.25em;height:auto;}
 }
 </style>
 </head>
