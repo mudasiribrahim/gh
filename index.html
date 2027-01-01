@@ -2727,6 +2727,17 @@ html body:not(.dark-mode) #root#root#root#root#root#root#root#root#root a[href]:
         };
 
         /* ====== GHANA TIME AND DATE (footer) ====== */
+        // Copyright year: same clock and time zone as the footer date, updates live
+        const CopyrightYear = () => {
+            const getYear = () => new Date().toLocaleDateString('en-GB', { timeZone: 'Africa/Accra', year: 'numeric' });
+            const [year, setYear] = React.useState(getYear);
+            React.useEffect(() => {
+                const timer = setInterval(() => setYear(getYear()), 1000);
+                return () => clearInterval(timer);
+            }, []);
+            return year;
+        };
+
         const GhanaClock = () => {
             const [now, setNow] = React.useState(new Date());
             React.useEffect(() => {
@@ -4235,7 +4246,7 @@ html body:not(.dark-mode) #root#root#root#root#root#root#root#root#root a[href]:
                             <div className="bottom-footer-inner">
                                 <div className="bottom-footer-left">
                                     <p className="copyright-line">
-                                        Copyright © 2025-{new Date().getFullYear()}. All Rights Reserved.
+                                        Copyright © 2025-<CopyrightYear />. All Rights Reserved.
                                     </p>
                                 </div>
                                 <div className="bottom-footer-right">
